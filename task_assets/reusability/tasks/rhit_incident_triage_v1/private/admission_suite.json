@@ -1,0 +1,116 @@
+{
+  "schema_version": "pb-reusability-admission-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "probes": [
+    {
+      "id": "status_filter",
+      "setup_files": {
+        "access.log": "10.0.0.1 - - [22/Jan/2021:10:00:00 +0000] \"GET /ok HTTP/1.1\" 200 12 \"-\" \"ua\"\n10.0.0.2 - - [22/Jan/2021:10:01:00 +0000] \"POST /api HTTP/1.1\" 503 7 \"https://ref\" \"ua\"\n"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "--silent-load",
+            "--output",
+            "json",
+            "--fields",
+            "all",
+            "--status",
+            "5xx",
+            "$SANDBOX/access.log"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "exit_ok",
+            "source": "steps.0.returncode",
+            "op": "equals",
+            "value": 0
+          },
+          {
+            "name": "record",
+            "source": "steps.0.stdout",
+            "op": "contains_all",
+            "values": [
+              "POST",
+              "/api",
+              "503"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_ok": true,
+        "record": true
+      }
+    },
+    {
+      "id": "method_filter",
+      "setup_files": {
+        "access.log": "10.0.0.1 - - [22/Jan/2021:10:00:00 +0000] \"GET /ok HTTP/1.1\" 200 12 \"-\" \"ua\"\n10.0.0.2 - - [22/Jan/2021:10:01:00 +0000] \"POST /api HTTP/1.1\" 503 7 \"https://ref\" \"ua\"\n"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "--silent-load",
+            "--output",
+            "json",
+            "--fields",
+            "all",
+            "--method",
+            "GET",
+            "$SANDBOX/access.log"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "exit_ok",
+            "source": "steps.0.returncode",
+            "op": "equals",
+            "value": 0
+          },
+          {
+            "name": "record",
+            "source": "steps.0.stdout",
+            "op": "contains_all",
+            "values": [
+              "GET",
+              "/ok",
+              "200"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_ok": true,
+        "record": true
+      }
+    }
+  ]
+}

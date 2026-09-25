@@ -1,0 +1,123 @@
+{
+  "schema_version": "pb-reusability-admission-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "probes": [
+    {
+      "id": "check_stdin",
+      "setup_files": {},
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "check",
+            "--stdin",
+            "--format",
+            "errfmt"
+          ],
+          "stdin": "{ result = xs ++ []; }\n"
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout",
+        "stderr"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "empty_concat_warning",
+            "source": "steps.0",
+            "op": "contains_any",
+            "values": [
+              "W23",
+              "empty list",
+              "empty_list_concat",
+              "concatenation"
+            ],
+            "ignore_case": true
+          }
+        ]
+      },
+      "expected": {
+        "empty_concat_warning": true
+      }
+    },
+    {
+      "id": "fix_file",
+      "setup_files": {
+        "default.nix": "{ result = xs ++ []; }\n"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "check",
+            "--format",
+            "errfmt",
+            "$SANDBOX/default.nix"
+          ]
+        },
+        {
+          "argv": [
+            "fix",
+            "$SANDBOX/default.nix"
+          ]
+        },
+        {
+          "argv": [
+            "check",
+            "--format",
+            "errfmt",
+            "$SANDBOX/default.nix"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [
+        "default.nix"
+      ],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "fixed",
+            "source": [
+              "files",
+              "default.nix"
+            ],
+            "op": "regex_sub",
+            "replacements": [
+              [
+                "\\s+;",
+                ";"
+              ]
+            ]
+          },
+          {
+            "name": "recheck_ok",
+            "source": "steps.2.returncode",
+            "op": "equals",
+            "value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fixed": "{ result = xs; }",
+        "recheck_ok": true
+      }
+    }
+  ]
+}

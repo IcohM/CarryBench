@@ -1,0 +1,15 @@
+{
+  "schema_version": "pb-reusability-package-manifest-v1",
+  "files": {
+    "private/admission_suite.json": "1f61630abadd21e59844fe62e47cba7b76941bd22d0453cc4d8e2daca21be85d",
+    "private/authoring_record.json": "e91ca199b98efb0b94039b021fb555902f7ea6631286262a0f7a1e7de4fffd81",
+    "private/fixtures/dutree/after/app.bin": "aa5414ca6ae47e73f10b7098a8ab28572f9d0787cc5ceacdc23b04a46b45767c",
+    "private/fixtures/dutree/after/docs.bin": "ef94c126bfb6793c3b46596f7acce4a98382cac6de2f3a2a2fe24aa64710c534",
+    "private/fixtures/dutree/after/map.bin": "eb713cc9f22b9109e0cac0bed025d0a6ba2d2d342a436fbac8c9a5937967c73d",
+    "private/fixtures/dutree/before/app.bin": "6fce34365dc8c8a013cba32ea322f4b3e7ddef3a0a27f3b28f165c8deb70b0c3",
+    "private/fixtures/dutree/before/docs.bin": "ef94c126bfb6793c3b46596f7acce4a98382cac6de2f3a2a2fe24aa64710c534",
+    "private/golden_suite.json": "77cf794f02246e69c2a2781c187a2663583ada63aacc2f6920cefed1bac5b16b",
+    "requirements/requirement.md": "2e22455477c2dbbe1ba8fc9a6d4114f701fe9c754b1afd4ec32f944cd26bc488",
+    "task_contract.json": "b26252cd4ec84e665125b2a68bd1f368212faf6fb1a46ceab6c9f224a5dad5e4"
+  }
+}

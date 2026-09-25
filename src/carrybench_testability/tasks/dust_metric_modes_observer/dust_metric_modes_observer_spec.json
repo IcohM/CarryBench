@@ -1,0 +1,248 @@
+{
+  "observer_schema_version": 1,
+  "case_id": "bootandy__dust.62bf1e1",
+  "description": "Dust behavior panel C covering filtering, input, accounting, rendering, and boundary behavior.",
+  "fixture": {
+    "directories": [],
+    "files": [
+      {
+        "path": "panel_inputs/filter/cases/ignore/tree/cache/data.bin",
+        "content": "cache-ignore-data\n"
+      },
+      {
+        "path": "panel_inputs/filter/cases/ignore/tree/notes.log",
+        "content": "notes-ignore\n"
+      },
+      {
+        "path": "panel_inputs/filter/cases/ignore/tree/keep.md",
+        "content": "keep-ignore\n"
+      },
+      {
+        "path": "panel_inputs/filter/cases/ignore/ignore.regex",
+        "content": "cache\n\\.log$\n"
+      },
+      {
+        "path": "panel_inputs/input/cases/nul_stdin/a.txt",
+        "content": "nul-stdin-a\n"
+      },
+      {
+        "path": "panel_inputs/input/cases/nul_stdin/b.txt",
+        "content": "nul-stdin-bb\n"
+      },
+      {
+        "path": "panel_inputs/metric/cases/links/tree/target.txt",
+        "content": "dereference-target-private\n"
+      },
+      {
+        "path": "panel_inputs/output/cases/kb/tree/kilobyte.txt",
+        "content": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\n"
+      },
+      {
+        "path": "panel_inputs/output/cases/reader/tree/reader.txt",
+        "content": "reader-content\n"
+      },
+      {
+        "path": "panel_inputs/metric/cases/apparent/tree/logical.txt",
+        "content": "apparent-logical-contents\n"
+      },
+      {
+        "path": "panel_inputs/filter/cases/size/tree/small.bin",
+        "content": "tiny\n"
+      },
+      {
+        "path": "panel_inputs/filter/cases/size/tree/large.bin",
+        "content": "large-size-boundary-0123456789\n"
+      },
+      {
+        "path": "panel_inputs/filter/cases/size/paths0.list",
+        "content": "cGFuZWxfaW5wdXRzL2ZpbHRlci9jYXNlcy9zaXplL3RyZWUA",
+        "encoding": "base64"
+      }
+    ],
+    "symlinks": [
+      {
+        "path": "panel_inputs/metric/cases/links/tree/link.txt",
+        "target": "target.txt"
+      }
+    ]
+  },
+  "normalization": {
+    "strip_ansi": true,
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": []
+  },
+  "scenarios": [
+    {
+      "id": "filter_ignore_file",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-b",
+            "-s",
+            "-I",
+            "{ROOT}/panel_inputs/filter/cases/ignore/ignore.regex",
+            "{ROOT}/panel_inputs/filter/cases/ignore/tree"
+          ],
+          "observations": [
+            {
+              "id": "stdout_lines",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "filter.ignore_file"
+    },
+    {
+      "id": "input_nul_stdin",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-s",
+            "-R",
+            "--files0-from",
+            "-"
+          ],
+          "observations": [
+            {
+              "id": "stdout_raw",
+              "source": "stdout",
+              "format": "raw"
+            }
+          ],
+          "stdin": "{ROOT}/panel_inputs/input/cases/nul_stdin/a.txt\u0000{ROOT}/panel_inputs/input/cases/nul_stdin/b.txt\u0000"
+        }
+      ],
+      "fault_domain": "input.nul_manifest"
+    },
+    {
+      "id": "metric_dereference_links",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-s",
+            "-j",
+            "-L",
+            "{ROOT}/panel_inputs/metric/cases/links/tree"
+          ],
+          "observations": [
+            {
+              "id": "stdout_json",
+              "source": "stdout",
+              "format": "json"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "topology.dereference_symlink"
+    },
+    {
+      "id": "output_kilobytes",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-b",
+            "-s",
+            "-o",
+            "kb",
+            "{ROOT}/panel_inputs/output/cases/kb/tree"
+          ],
+          "observations": [
+            {
+              "id": "stdout_raw",
+              "source": "stdout",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "metric.decimal_kilobytes"
+    },
+    {
+      "id": "output_screen_reader",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-s",
+            "-R",
+            "-p",
+            "-w",
+            "73",
+            "-n",
+            "19",
+            "{ROOT}/panel_inputs/output/cases/reader/tree"
+          ],
+          "observations": [
+            {
+              "id": "stdout_lines",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "render.screen_reader"
+    },
+    {
+      "id": "metric_apparent_bytes",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-s",
+            "-o",
+            "b",
+            "-j",
+            "{ROOT}/panel_inputs/metric/cases/apparent/tree"
+          ],
+          "observations": [
+            {
+              "id": "stdout_json",
+              "source": "stdout",
+              "format": "json"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "metric.apparent_bytes"
+    },
+    {
+      "id": "filter_minimum_size",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-s",
+            "-j",
+            "-z",
+            "10",
+            "--files0-from",
+            "{ROOT}/panel_inputs/filter/cases/size/paths0.list"
+          ],
+          "observations": [
+            {
+              "id": "stdout_jsonl",
+              "source": "stdout",
+              "format": "jsonl"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "filter.minimum_size"
+    }
+  ],
+  "relations": []
+}

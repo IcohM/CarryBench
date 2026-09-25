@@ -1,0 +1,38 @@
+{
+  "design_quality_policy": "independent_pressure_v2",
+  "mapping_fields": [
+    "scenarios",
+    "relations"
+  ],
+  "object_fields": [
+    "scenarios",
+    "relations"
+  ],
+  "public_spec_policy": "semantic_without_args",
+  "required_candidate_starts_per_observer_run": 7,
+  "required_top_level_fields": [
+    "status",
+    "scenario_order",
+    "scenarios",
+    "relations"
+  ],
+  "result_file": "dust_input_sources_observer_result.json",
+  "support_files": [
+    "dust_input_sources_observer_spec.json"
+  ],
+  "task_id": "dust_input_sources_observer",
+  "semantic_arg_bindings": {
+    "input_partial_missing/probe": [
+      {
+        "name": "missing_path",
+        "index": 5
+      }
+    ],
+    "output_invalid_output_format/probe": [
+      {
+        "name": "output_unit",
+        "index": 2
+      }
+    ]
+  }
+}

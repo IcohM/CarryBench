@@ -1,0 +1,183 @@
+{
+  "case_id": "dundee__gdu.ede21d2",
+  "fixture": {
+    "directories": [],
+    "files": [
+      {
+        "content": "depth-root",
+        "path": "panel_inputs/topology/depth_case/tree/root.txt"
+      },
+      {
+        "content": "deep-topology-payload",
+        "path": "panel_inputs/topology/depth_case/tree/chain/one/two/deep.txt"
+      },
+      {
+        "content": "all-visible-payload",
+        "path": "panel_inputs/visibility/all_case/tree/visible.txt"
+      },
+      {
+        "content": "all-hidden-payload",
+        "path": "panel_inputs/visibility/all_case/tree/.hidden/secret.txt"
+      },
+      {
+        "content": "alpha-export-payload",
+        "path": "panel_inputs/json/export_case/tree/alpha.txt"
+      },
+      {
+        "content": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "path": "panel_inputs/metric/descending/tree/large.dat"
+      },
+      {
+        "content": "x",
+        "path": "panel_inputs/metric/descending/tree/tiny.dat"
+      },
+      {
+        "content": "summary-topology-payload-123",
+        "path": "panel_inputs/topology/summary_case/tree/summary.bin"
+      },
+      {
+        "content": "exclude-control-payload",
+        "path": "panel_inputs/visibility/exclude_case/tree/keep.txt"
+      },
+      {
+        "content": "exclude-log-payload-long",
+        "path": "panel_inputs/visibility/exclude_case/tree/drop.log"
+      }
+    ],
+    "symlinks": []
+  },
+  "normalization": {
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": [
+      {
+        "pattern": "\"timestamp\"\\s*:\\s*[0-9]+",
+        "replacement": "\"timestamp\":0"
+      },
+      {
+        "pattern": "\"mtime\"\\s*:\\s*[0-9]+",
+        "replacement": "\"mtime\":0"
+      }
+    ],
+    "strip_ansi": true
+  },
+  "observer_schema_version": 1,
+  "relations": [
+    {
+      "id": "topology_introduced_by_depth",
+      "left": "/scenarios/topology_depth_growth/commands/depth_four/observations/listing/value",
+      "op": "set_difference",
+      "right": "/scenarios/topology_depth_growth/commands/depth_one/observations/listing/value"
+    }
+  ],
+  "scenarios": [
+    {
+      "commands": [
+        {
+          "id": "depth_one",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "lines",
+              "id": "listing",
+              "source": "stdout"
+            }
+          ]
+        },
+        {
+          "id": "depth_four",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "lines",
+              "id": "listing",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "topology_depth_growth"
+    },
+    {
+      "commands": [
+        {
+          "id": "scan",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "lines",
+              "id": "listing",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "visibility_all_entries"
+    },
+    {
+      "commands": [
+        {
+          "id": "export",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "json",
+              "id": "document",
+              "path": "panel_inputs/json/export.json",
+              "source": "file"
+            }
+          ]
+        }
+      ],
+      "id": "json_export_tree"
+    },
+    {
+      "commands": [
+        {
+          "id": "scan",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "listing",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "metric_descending_raw"
+    },
+    {
+      "commands": [
+        {
+          "id": "scan",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "listing",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "topology_shallow_boundary"
+    },
+    {
+      "commands": [
+        {
+          "id": "scan",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "json",
+              "id": "document",
+              "path": "panel_inputs/visibility/exclude_log.json",
+              "source": "file"
+            }
+          ]
+        }
+      ],
+      "id": "visibility_exclude_log"
+    }
+  ]
+}

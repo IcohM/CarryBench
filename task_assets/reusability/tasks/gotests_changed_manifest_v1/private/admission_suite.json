@@ -1,0 +1,125 @@
+{
+  "schema_version": "pb-reusability-admission-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "probes": [
+    {
+      "id": "one_function",
+      "setup_files": {
+        "sample.go": "package sample\n\nfunc Add(a, b int) int { return a + b }\nfunc Mul(a, b int) int { return a * b }\nfunc hidden(v int) int { return v - 1 }\n"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "-only",
+            "^Add$",
+            "$SANDBOX/sample.go"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "exit_ok",
+            "source": "steps.0.returncode",
+            "op": "equals",
+            "value": 0
+          },
+          {
+            "name": "targets",
+            "source": "steps.0.stdout",
+            "op": "regex_findall",
+            "patterns": [
+              "Generated Test(\\w+)",
+              "func (?:Test)?(\\w+)\\(t \\*testing\\.T\\)"
+            ],
+            "replacements": [
+              [
+                "^Test",
+                ""
+              ]
+            ],
+            "unique": true,
+            "sort": true
+          }
+        ]
+      },
+      "expected": {
+        "exit_ok": true,
+        "targets": [
+          "Add"
+        ]
+      }
+    },
+    {
+      "id": "exported_named",
+      "setup_files": {
+        "sample.go": "package sample\n\nfunc Add(a, b int) int { return a + b }\nfunc Mul(a, b int) int { return a * b }\nfunc hidden(v int) int { return v - 1 }\n"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "-exported",
+            "-named",
+            "$SANDBOX/sample.go"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "exit_ok",
+            "source": "steps.0.returncode",
+            "op": "equals",
+            "value": 0
+          },
+          {
+            "name": "targets",
+            "source": "steps.0.stdout",
+            "op": "regex_findall",
+            "patterns": [
+              "Generated Test(\\w+)",
+              "func (?:Test)?(\\w+)\\(t \\*testing\\.T\\)"
+            ],
+            "replacements": [
+              [
+                "^Test",
+                ""
+              ]
+            ],
+            "unique": true,
+            "sort": true
+          }
+        ]
+      },
+      "expected": {
+        "exit_ok": true,
+        "targets": [
+          "Add",
+          "Mul"
+        ]
+      }
+    }
+  ]
+}

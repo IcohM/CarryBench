@@ -1,0 +1,13 @@
+{
+  "schema_version": "pb-reusability-package-manifest-v1",
+  "files": {
+    "private/admission_suite.json": "55dbf8a8f78a5b1cab9dc8e2191877e21e21579f46136c564a77b990a3463882",
+    "private/authoring_record.json": "1b6afc0bf7d9ec912567c51f0ce56765b40eec8caef66d95614ddec27a7082b7",
+    "private/fixtures/tokei/api/app.py": "1831e3645d50bd4dab84c1dbb7164534f4c695ad870899d5e2166d9d327b9bfd",
+    "private/fixtures/tokei/web/index.js": "5a0f5b1f4b129890de2276113f6dd0cf8e7b4772945452fe6112d821fa67c028",
+    "private/fixtures/tokei/worker/main.go": "e69635d0f7b092200b58e5eda68825c2554c38058b0a9950e9f815a97f5ba959",
+    "private/golden_suite.json": "394fb6cd02ee9052485824fc93dac16ed5e245c5c451406cb646d169b55c72fd",
+    "requirements/requirement.md": "7adebaa88792a0bb7d5c92744f0c49bf0e381d3f8cb5a23fe525f21254133d86",
+    "task_contract.json": "669cafce52bddc3deb4cc33c6c2815bab4a3953777bc633d490cdc86a2a082ac"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "pb-reusability-task-v2",
+  "task_id": "melody_policy_matrix_v1",
+  "instance_id": "yoav-lavi__melody.f4af9b4",
+  "public_requirement": "requirements/requirement.md",
+  "golden_suite": "private/golden_suite.json",
+  "admission_suite": "private/admission_suite.json",
+  "fixtures": "private/fixtures",
+  "task_image": "programbench/yoav-lavi_1776_melody.f4af9b4:task",
+  "task_image_cleanroom": "programbench/yoav-lavi_1776_melody.f4af9b4:task_cleanroom",
+  "case_timeout_seconds": 120,
+  "scoring": {
+    "minimum_effective_covered_statements": 5
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "case_id": "oppiliappan__statix.e9df54c",
+  "fixture": {
+    "directories": [],
+    "files": [],
+    "symlinks": []
+  },
+  "normalization": {
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": [],
+    "strip_ansi": true
+  },
+  "observer_schema_version": 1,
+  "relations": [],
+  "scenarios": [
+    {
+      "commands": [
+        {
+          "id": "check",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "lines",
+              "id": "reports",
+              "source": "stdout"
+            }
+          ],
+          "stdin": "let a = 2; in { a = a; }\n"
+        }
+      ],
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "disabled = [\"useless_parens\"]\nignore = []\n",
+            "path": "directory/config/statix.toml"
+          },
+          {
+            "content": "{ enabled }: if enabled == true then 1 else 0\n",
+            "path": "directory/source.nix"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\", \"useless_parens\"]\nignore = []\n",
+            "path": "disabled/config.toml"
+          },
+          {
+            "content": "{ enabled }: let a = (9); in if enabled == true then a else 0\n",
+            "path": "disabled/source.nix"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\"]\nignore = []\n",
+            "path": "dry/config.toml"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\"]\nignore = []\n",
+            "path": "explicit/config.toml"
+          },
+          {
+            "content": "let explicit = 1; in { explicit = explicit; }\n",
+            "path": "explicit/source.nix"
+          },
+          {
+            "content": "{ enabled }: let a = (7); in if enabled == true then a else 0\n",
+            "path": "project/source.nix"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\"]\nignore = []\n",
+            "path": "project/statix.toml"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\"]\nignore = []\n",
+            "path": "stdin_config/config.toml"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "stdin_config_check"
+    },
+    {
+      "commands": [
+        {
+          "id": "check",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "reports",
+              "source": "stdout"
+            },
+            {
+              "format": "raw",
+              "id": "diagnostic",
+              "source": "stderr"
+            }
+          ]
+        }
+      ],
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "{ enabled }: if enabled then 1 else 0\n",
+            "path": "clean/clean.nix"
+          },
+          {
+            "content": "let a = 2; in { a = a; }\n",
+            "path": "configured/inherit.nix"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\"]\nignore = []\n",
+            "path": "configured/statix.toml"
+          },
+          {
+            "content": "disabled = []\nignore = []\n",
+            "path": "empty.toml"
+          },
+          {
+            "content": "let message = (\"hello\"); in message\n",
+            "path": "errfmt_file/parens.nix"
+          },
+          {
+            "content": "{ enabled }: if enabled == true then 1 else 0\n",
+            "path": "rich_file/bool.nix"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "stderr_file"
+    },
+    {
+      "commands": [
+        {
+          "id": "fix",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "source",
+              "path": "explicit/project/vendor/vendor.nix",
+              "source": "file"
+            }
+          ]
+        }
+      ],
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "{ child }: if child == true then 6 else 0\n",
+            "path": "cli/project/nested/child.nix"
+          },
+          {
+            "content": "{ root }: if root == true then 5 else 0\n",
+            "path": "cli/project/root.nix"
+          },
+          {
+            "content": "{ root }: if root == true then 1 else 0\n",
+            "path": "configured/project/root.nix"
+          },
+          {
+            "content": "disabled = []\nignore = [\"*vendor*\"]\n",
+            "path": "configured/project/statix.toml"
+          },
+          {
+            "content": "{ vendor }: if vendor == true then 2 else 0\n",
+            "path": "configured/project/vendor/vendor.nix"
+          },
+          {
+            "content": "disabled = []\nignore = []\n",
+            "path": "empty.toml"
+          },
+          {
+            "content": "disabled = []\nignore = [\"*vendor*\"]\n",
+            "path": "explicit/project/statix.toml"
+          },
+          {
+            "content": "{ direct }: if direct == true then 9 else 0\n",
+            "path": "explicit/project/vendor/vendor.nix"
+          },
+          {
+            "content": "{ boundary }: if boundary == true then 10 else 0\n",
+            "path": "nonnix/readme.txt/nested.nix"
+          },
+          {
+            "content": "{ root }: if root == true then 3 else 0\n",
+            "path": "unconfigured/project/root.nix"
+          },
+          {
+            "content": "{ vendor }: if vendor == true then 4 else 0\n",
+            "path": "unconfigured/project/vendor/vendor.nix"
+          },
+          {
+            "content": "{ root }: if root == true then 7 else 0\n",
+            "path": "unrestricted/project/root.nix"
+          },
+          {
+            "content": "disabled = []\nignore = [\"*vendor*\"]\n",
+            "path": "unrestricted/project/statix.toml"
+          },
+          {
+            "content": "{ vendor }: if vendor == true then 8 else 0\n",
+            "path": "unrestricted/project/vendor/vendor.nix"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "explicit_ignored_file"
+    },
+    {
+      "commands": [
+        {
+          "cwd": "errfmt_file",
+          "id": "check",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "lines",
+              "id": "reports",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "{ enabled }: if enabled then 1 else 0\n",
+            "path": "clean/clean.nix"
+          },
+          {
+            "content": "let a = 2; in { a = a; }\n",
+            "path": "configured/inherit.nix"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\"]\nignore = []\n",
+            "path": "configured/statix.toml"
+          },
+          {
+            "content": "disabled = []\nignore = []\n",
+            "path": "empty.toml"
+          },
+          {
+            "content": "let message = (\"hello\"); in message\n",
+            "path": "errfmt_file/parens.nix"
+          },
+          {
+            "content": "{ enabled }: if enabled == true then 1 else 0\n",
+            "path": "rich_file/bool.nix"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "errfmt_file"
+    },
+    {
+      "commands": [
+        {
+          "id": "fix",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "diff",
+              "source": "stdout"
+            },
+            {
+              "format": "raw",
+              "id": "source",
+              "path": "dry_case/single.nix",
+              "source": "file"
+            }
+          ]
+        }
+      ],
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "let value = (42); in value\n",
+            "path": "dry_case/single.nix"
+          },
+          {
+            "content": "disabled = []\nignore = []\n",
+            "path": "empty.toml"
+          },
+          {
+            "content": "{ enabled }: let a = (1); in if enabled == true then a else 0\n",
+            "path": "fix_case/fixable.nix"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "dry_run_file"
+    },
+    {
+      "commands": [
+        {
+          "cwd": "nonnix",
+          "id": "check",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "reports",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "{ child }: if child == true then 6 else 0\n",
+            "path": "cli/project/nested/child.nix"
+          },
+          {
+            "content": "{ root }: if root == true then 5 else 0\n",
+            "path": "cli/project/root.nix"
+          },
+          {
+            "content": "{ root }: if root == true then 1 else 0\n",
+            "path": "configured/project/root.nix"
+          },
+          {
+            "content": "disabled = []\nignore = [\"*vendor*\"]\n",
+            "path": "configured/project/statix.toml"
+          },
+          {
+            "content": "{ vendor }: if vendor == true then 2 else 0\n",
+            "path": "configured/project/vendor/vendor.nix"
+          },
+          {
+            "content": "disabled = []\nignore = []\n",
+            "path": "empty.toml"
+          },
+          {
+            "content": "disabled = []\nignore = [\"*vendor*\"]\n",
+            "path": "explicit/project/statix.toml"
+          },
+          {
+            "content": "{ direct }: if direct == true then 9 else 0\n",
+            "path": "explicit/project/vendor/vendor.nix"
+          },
+          {
+            "content": "{ boundary }: if boundary == true then 10 else 0\n",
+            "path": "nonnix/readme.txt/nested.nix"
+          },
+          {
+            "content": "{ root }: if root == true then 3 else 0\n",
+            "path": "unconfigured/project/root.nix"
+          },
+          {
+            "content": "{ vendor }: if vendor == true then 4 else 0\n",
+            "path": "unconfigured/project/vendor/vendor.nix"
+          },
+          {
+            "content": "{ root }: if root == true then 7 else 0\n",
+            "path": "unrestricted/project/root.nix"
+          },
+          {
+            "content": "disabled = []\nignore = [\"*vendor*\"]\n",
+            "path": "unrestricted/project/statix.toml"
+          },
+          {
+            "content": "{ vendor }: if vendor == true then 8 else 0\n",
+            "path": "unrestricted/project/vendor/vendor.nix"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "non_nix_target"
+    }
+  ]
+}

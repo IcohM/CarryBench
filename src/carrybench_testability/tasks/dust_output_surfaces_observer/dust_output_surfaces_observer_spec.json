@@ -1,0 +1,210 @@
+{
+  "observer_schema_version": 1,
+  "case_id": "bootandy__dust.62bf1e1",
+  "description": "Dust behavior panel D covering filtering, input, accounting, rendering, and boundary behavior.",
+  "fixture": {
+    "directories": [],
+    "files": [
+      {
+        "path": "panel_inputs/filter/cases/error/tree/input.txt",
+        "content": "error-fixture\n"
+      },
+      {
+        "path": "panel_inputs/input/cases/nul_file/tree/a.txt",
+        "content": "nul-file-a\n"
+      },
+      {
+        "path": "panel_inputs/input/cases/nul_file/tree/b.txt",
+        "content": "nul-file-bb\n"
+      },
+      {
+        "path": "panel_inputs/input/cases/nul_file/paths0.list",
+        "content": "cGFuZWxfaW5wdXRzL2lucHV0L2Nhc2VzL251bF9maWxlL3RyZWUA",
+        "encoding": "base64"
+      },
+      {
+        "path": "panel_inputs/metric/cases/dirs/tree/a/a.txt",
+        "content": "dir-a\n"
+      },
+      {
+        "path": "panel_inputs/metric/cases/dirs/tree/b/b.txt",
+        "content": "dir-bbbb\n"
+      },
+      {
+        "path": "panel_inputs/metric/cases/dirs/paths.list",
+        "content": "panel_inputs/metric/cases/dirs/tree\n"
+      },
+      {
+        "path": "panel_inputs/metric/cases/types/tree/a.rs",
+        "content": "fn main() {}\n"
+      },
+      {
+        "path": "panel_inputs/metric/cases/types/tree/b.log",
+        "content": "type-log\n"
+      },
+      {
+        "path": "panel_inputs/metric/cases/types/tree/c.rs",
+        "content": "pub fn c() {}\n"
+      },
+      {
+        "path": "panel_inputs/output/cases/paths/tree/space name.txt",
+        "content": "full-path-content\n"
+      },
+      {
+        "path": "panel_inputs/output/cases/skip/tree/a.txt",
+        "content": "skip-total-a\n"
+      }
+    ],
+    "symlinks": []
+  },
+  "normalization": {
+    "strip_ansi": true,
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": []
+  },
+  "scenarios": [
+    {
+      "id": "filter_invalid_regex",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-s",
+            "-e",
+            "[",
+            "{ROOT}/panel_inputs/filter/cases/error/tree"
+          ],
+          "observations": [
+            {
+              "id": "stderr_raw",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "diagnostic.invalid_regex"
+    },
+    {
+      "id": "input_nul_file",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-b",
+            "-s",
+            "--files0-from",
+            "{ROOT}/panel_inputs/input/cases/nul_file/paths0.list"
+          ],
+          "observations": [
+            {
+              "id": "stdout_raw",
+              "source": "stdout",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "input.nul_manifest_file"
+    },
+    {
+      "id": "metric_directories_only",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-b",
+            "-s",
+            "-D",
+            "--files-from",
+            "{ROOT}/panel_inputs/metric/cases/dirs/paths.list"
+          ],
+          "observations": [
+            {
+              "id": "stdout_lines",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "filter.directories_only"
+    },
+    {
+      "id": "metric_file_types",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-b",
+            "-s",
+            "-t",
+            "{ROOT}/panel_inputs/metric/cases/types/tree"
+          ],
+          "observations": [
+            {
+              "id": "stdout_raw",
+              "source": "stdout",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "metric.file_types"
+    },
+    {
+      "id": "output_full_paths",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-s",
+            "-p",
+            "-j",
+            "tree"
+          ],
+          "observations": [
+            {
+              "id": "stdout_json",
+              "source": "stdout",
+              "format": "json"
+            }
+          ],
+          "cwd": "panel_inputs/output/cases/paths"
+        }
+      ],
+      "fault_domain": "render.full_paths"
+    },
+    {
+      "id": "output_skip_total",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-b",
+            "-s",
+            "--skip-total",
+            "--files-from",
+            "-"
+          ],
+          "observations": [
+            {
+              "id": "stdout_lines",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ],
+          "stdin": "{ROOT}/panel_inputs/output/cases/skip/tree\n"
+        }
+      ],
+      "fault_domain": "render.skip_total"
+    }
+  ],
+  "relations": []
+}

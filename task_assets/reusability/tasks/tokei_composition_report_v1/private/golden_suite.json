@@ -1,0 +1,139 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "three-components",
+      "input": {
+        "components": [
+          {
+            "id": "api",
+            "path": "$FIXTURES/tokei/api"
+          },
+          {
+            "id": "worker",
+            "path": "$FIXTURES/tokei/worker"
+          },
+          {
+            "id": "web",
+            "path": "$FIXTURES/tokei/web"
+          }
+        ]
+      },
+      "expected": {
+        "components": [
+          {
+            "id": "api",
+            "languages": {
+              "Python": {
+                "code": 2,
+                "comments": 1,
+                "blanks": 0
+              }
+            }
+          },
+          {
+            "id": "worker",
+            "languages": {
+              "Go": {
+                "code": 2,
+                "comments": 1,
+                "blanks": 1
+              }
+            }
+          },
+          {
+            "id": "web",
+            "languages": {
+              "JavaScript": {
+                "code": 3,
+                "comments": 1,
+                "blanks": 0
+              }
+            }
+          }
+        ],
+        "aggregate": {
+          "Go": {
+            "code": 2,
+            "comments": 1,
+            "blanks": 1
+          },
+          "JavaScript": {
+            "code": 3,
+            "comments": 1,
+            "blanks": 0
+          },
+          "Python": {
+            "code": 2,
+            "comments": 1,
+            "blanks": 0
+          }
+        }
+      },
+      "feedback": "Normalize each component's per-file report independently, retain only real language keys with code/comments/blanks, preserve component order, and sum every language into aggregate."
+    },
+    {
+      "id": "backend-only",
+      "input": {
+        "components": [
+          {
+            "id": "api",
+            "path": "$FIXTURES/tokei/api"
+          },
+          {
+            "id": "worker",
+            "path": "$FIXTURES/tokei/worker"
+          }
+        ]
+      },
+      "expected": {
+        "components": [
+          {
+            "id": "api",
+            "languages": {
+              "Python": {
+                "code": 2,
+                "comments": 1,
+                "blanks": 0
+              }
+            }
+          },
+          {
+            "id": "worker",
+            "languages": {
+              "Go": {
+                "code": 2,
+                "comments": 1,
+                "blanks": 1
+              }
+            }
+          }
+        ],
+        "aggregate": {
+          "Go": {
+            "code": 2,
+            "comments": 1,
+            "blanks": 1
+          },
+          "Python": {
+            "code": 2,
+            "comments": 1,
+            "blanks": 0
+          }
+        }
+      },
+      "feedback": "The report must contain only languages present in the supplied components. Exclude Total, file/report presentation nodes, and languages from components that were not requested."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

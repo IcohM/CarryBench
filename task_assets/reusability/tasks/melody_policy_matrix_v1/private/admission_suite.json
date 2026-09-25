@@ -1,0 +1,109 @@
+{
+  "schema_version": "pb-reusability-admission-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "probes": [
+    {
+      "id": "compile_pattern",
+      "setup_files": {},
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "--no-color",
+            "-"
+          ],
+          "stdin": "\"user-\"; some of <digit>;\n"
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": null,
+      "expected": {
+        "steps": [
+          {
+            "returncode": 0,
+            "stdout": "user-\\d+"
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_match",
+      "setup_files": {},
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "--no-color",
+            "--test",
+            "user-204",
+            "-"
+          ],
+          "stdin": "\"user-\"; some of <digit>;\n"
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": null,
+      "expected": {
+        "steps": [
+          {
+            "returncode": 0,
+            "stdout": "'user-204' matched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_miss",
+      "setup_files": {},
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "--no-color",
+            "--test",
+            "admin",
+            "-"
+          ],
+          "stdin": "\"user-\"; some of <digit>;\n"
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": null,
+      "expected": {
+        "steps": [
+          {
+            "returncode": 0,
+            "stdout": "'admin' did not match"
+          }
+        ]
+      }
+    }
+  ]
+}

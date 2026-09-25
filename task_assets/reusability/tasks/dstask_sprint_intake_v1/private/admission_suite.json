@@ -1,0 +1,90 @@
+{
+  "schema_version": "pb-reusability-admission-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "probes": [
+    {
+      "id": "state_transition",
+      "setup_files": {},
+      "setup_git_repos": [
+        "repo"
+      ],
+      "steps": [
+        {
+          "argv": [
+            "add",
+            "Prepare",
+            "release",
+            "+release",
+            "project:platform",
+            "priority:P1"
+          ]
+        },
+        {
+          "argv": [
+            "show-open"
+          ]
+        },
+        {
+          "argv": [
+            "1",
+            "start"
+          ]
+        },
+        {
+          "argv": [
+            "show-active"
+          ]
+        },
+        {
+          "argv": [
+            "1",
+            "stop"
+          ]
+        },
+        {
+          "argv": [
+            "show-paused"
+          ]
+        }
+      ],
+      "env": {
+        "DSTASK_GIT_REPO": "$SANDBOX/repo"
+      },
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "created",
+            "source": "steps.1.stdout",
+            "op": "contains_all",
+            "values": [
+              "Prepare release",
+              "pending"
+            ]
+          },
+          {
+            "name": "active",
+            "source": "steps.3.stdout",
+            "op": "contains_all",
+            "values": [
+              "Prepare release",
+              "active"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "created": true,
+        "active": true
+      }
+    }
+  ]
+}

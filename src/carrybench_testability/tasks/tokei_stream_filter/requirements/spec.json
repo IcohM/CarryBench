@@ -1,0 +1,350 @@
+{
+  "observer_schema_version": 1,
+  "case_id": "xampprocky__tokei.505d648",
+  "description": "Semantic Tokei matrix for scope expansion, ignore visibility, type allowlists, streaming, excludes, and explicit inputs.",
+  "fault_domain_sharing": {},
+  "fixture": {
+    "directories": [
+      "project",
+      "project/nested",
+      "project/src",
+      "project/vendor"
+    ],
+    "files": [
+      {
+        "path": "project/.gitignore",
+        "content": "vendor/\n",
+        "encoding": "utf-8"
+      },
+      {
+        "path": "project/.hidden.rs",
+        "content": "fn hidden() -> usize {\n    let one = 1;\n    let two = 2;\n    let three = 3;\n    let four = 4;\n    let five = 5;\n    let six = 6;\n    let seven = 7;\n    one + two + three + four + five + six + seven\n}\n",
+        "encoding": "utf-8"
+      },
+      {
+        "path": "project/.ignore",
+        "content": "nested/ignored.go\n",
+        "encoding": "utf-8"
+      },
+      {
+        "path": "project/.tokeignore",
+        "content": "src/tool.py\n",
+        "encoding": "utf-8"
+      },
+      {
+        "path": "project/README.md",
+        "content": "# Heading\n\nbody text\n",
+        "encoding": "utf-8"
+      },
+      {
+        "path": "project/nested/ignored.go",
+        "content": "package ignored\nfunc ignored() int {\n    value := 7\n    return value\n}\n",
+        "encoding": "utf-8"
+      },
+      {
+        "path": "project/nested/keep.go",
+        "content": "package main\n\n// keep\nfunc main() {}\n",
+        "encoding": "utf-8"
+      },
+      {
+        "path": "project/notes.txt",
+        "content": "one\ntwo\n",
+        "encoding": "utf-8"
+      },
+      {
+        "path": "project/src/lib.rs",
+        "content": "pub fn add(left: usize, right: usize) -> usize {\n    let sum = left + right;\n    if sum == 0 {\n        return 0;\n    }\n    sum\n}\n",
+        "encoding": "utf-8"
+      },
+      {
+        "path": "project/src/main.rs",
+        "content": "fn main() {\n    // comment\n    println!(\"hello\"); // trailing\n}\n",
+        "encoding": "utf-8"
+      },
+      {
+        "path": "project/src/tool.py",
+        "content": "#!/usr/bin/env python3\n# comment\ndef f():\n    return 1\n",
+        "encoding": "utf-8"
+      },
+      {
+        "path": "project/vendor/skip.rs",
+        "content": "fn skipped() -> usize {\n    let one = 1;\n    let two = 2;\n    let three = 3;\n    let four = 4;\n    let five = 5;\n    one + two + three + four + five\n}\n",
+        "encoding": "utf-8"
+      }
+    ],
+    "symlinks": []
+  },
+  "normalization": {
+    "strip_ansi": true,
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": []
+  },
+  "relations": [],
+  "scenarios": [
+    {
+      "id": "scope_expansion_report_chain",
+      "fault_domain": "scope.file_to_directory",
+      "semantic": "In the same fixture, first emit a complete fixed-width aggregate Rust report for absolute project/src/main.rs, then emit the same Rust-only report surface for the complete absolute project/src directory. Preserve both ordered line sequences so the directory expansion is observable without depending on per-file report order.",
+      "fixture": {
+        "directories": [],
+        "files": [],
+        "symlinks": []
+      },
+      "commands": [
+        {
+          "id": "single_file",
+          "args": [
+            "{ROOT}/project/src/main.rs",
+            "--types",
+            "Rust",
+            "--compact",
+            "--columns",
+            "120"
+          ],
+          "cwd": ".",
+          "observations": [
+            {
+              "id": "report",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ],
+          "timeout_seconds": 30
+        },
+        {
+          "id": "source_directory",
+          "args": [
+            "{ROOT}/project/src",
+            "--types",
+            "Rust",
+            "--compact",
+            "--columns",
+            "120"
+          ],
+          "cwd": ".",
+          "observations": [
+            {
+              "id": "report",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ],
+          "timeout_seconds": 30
+        }
+      ]
+    },
+    {
+      "id": "ignore_visibility_total_projection",
+      "fault_domain": "ignore.default_to_exposed",
+      "semantic": "From cwd project, first emit the aggregate JSON Total scalars under the default hidden and ignore policies. Repeat on the same root with hidden files included and every ignore source disabled. Preserve code, comments, and blanks from both complete totals.",
+      "fixture": {
+        "directories": [],
+        "files": [],
+        "symlinks": []
+      },
+      "commands": [
+        {
+          "id": "respected",
+          "args": [
+            ".",
+            "--output",
+            "json"
+          ],
+          "cwd": "project",
+          "observations": [
+            {
+              "id": "code",
+              "source": "stdout",
+              "format": "json",
+              "json_pointer": "/Total/code"
+            },
+            {
+              "id": "comments",
+              "source": "stdout",
+              "format": "json",
+              "json_pointer": "/Total/comments"
+            },
+            {
+              "id": "blanks",
+              "source": "stdout",
+              "format": "json",
+              "json_pointer": "/Total/blanks"
+            }
+          ],
+          "timeout_seconds": 30
+        },
+        {
+          "id": "exposed",
+          "args": [
+            ".",
+            "--output",
+            "json",
+            "--hidden",
+            "--no-ignore"
+          ],
+          "cwd": "project",
+          "observations": [
+            {
+              "id": "code",
+              "source": "stdout",
+              "format": "json",
+              "json_pointer": "/Total/code"
+            },
+            {
+              "id": "comments",
+              "source": "stdout",
+              "format": "json",
+              "json_pointer": "/Total/comments"
+            },
+            {
+              "id": "blanks",
+              "source": "stdout",
+              "format": "json",
+              "json_pointer": "/Total/blanks"
+            }
+          ],
+          "timeout_seconds": 30
+        }
+      ]
+    },
+    {
+      "id": "type_allowlist_report_chain",
+      "fault_domain": "types.all_to_allowlist",
+      "semantic": "Against the same absolute project root with hidden files and ignore rules disabled, emit one complete aggregate JSON report for all languages and then one restricted to Rust and Python. Preserve the three Total scalars (code, comments, and blanks) from each JSON object without depending on unordered per-file reports arrays.",
+      "fixture": {
+        "directories": [],
+        "files": [],
+        "symlinks": []
+      },
+      "commands": [
+        {
+          "id": "all_languages",
+          "args": [
+            "{ROOT}/project",
+            "--output",
+            "json",
+            "--hidden",
+            "--no-ignore"
+          ],
+          "cwd": ".",
+          "observations": [
+            {
+              "id": "code",
+              "source": "stdout",
+              "format": "json",
+              "json_pointer": "/Total/code"
+            },
+            {
+              "id": "comments",
+              "source": "stdout",
+              "format": "json",
+              "json_pointer": "/Total/comments"
+            },
+            {
+              "id": "blanks",
+              "source": "stdout",
+              "format": "json",
+              "json_pointer": "/Total/blanks"
+            }
+          ],
+          "timeout_seconds": 30
+        },
+        {
+          "id": "rust_python",
+          "args": [
+            "{ROOT}/project",
+            "--output",
+            "json",
+            "--hidden",
+            "--no-ignore",
+            "--types",
+            "Rust,Python"
+          ],
+          "cwd": ".",
+          "observations": [
+            {
+              "id": "code",
+              "source": "stdout",
+              "format": "json",
+              "json_pointer": "/Total/code"
+            },
+            {
+              "id": "comments",
+              "source": "stdout",
+              "format": "json",
+              "json_pointer": "/Total/comments"
+            },
+            {
+              "id": "blanks",
+              "source": "stdout",
+              "format": "json",
+              "json_pointer": "/Total/blanks"
+            }
+          ],
+          "timeout_seconds": 30
+        }
+      ]
+    },
+    {
+      "id": "single_file_stream",
+      "fault_domain": "stream.single_file_jsonl",
+      "semantic": "Stream statistics for only absolute project/src/main.rs as JSON records and preserve every nonblank JSONL record in emitted order.",
+      "fixture": {
+        "directories": [],
+        "files": [],
+        "symlinks": []
+      },
+      "commands": [
+        {
+          "id": "observe",
+          "args": [
+            "{ROOT}/project/src/main.rs",
+            "--streaming",
+            "json"
+          ],
+          "cwd": ".",
+          "observations": [
+            {
+              "id": "report",
+              "source": "stdout",
+              "format": "jsonl"
+            }
+          ],
+          "timeout_seconds": 30
+        }
+      ]
+    },
+    {
+      "id": "multiple_explicit_inputs",
+      "fault_domain": "input.multiple_files",
+      "semantic": "From cwd project, emit exactly one individual-file row for each of src/main.rs and nested/keep.go in one compact 100-column file report; preserve complete raw stdout and input aggregation without replacing the rows with an aggregate-only report.",
+      "fixture": {
+        "directories": [],
+        "files": [],
+        "symlinks": []
+      },
+      "commands": [
+        {
+          "id": "observe",
+          "args": [
+            "src/main.rs",
+            "nested/keep.go",
+            "--files",
+            "--compact",
+            "--columns",
+            "100"
+          ],
+          "cwd": "project",
+          "observations": [
+            {
+              "id": "report",
+              "source": "stdout",
+              "format": "raw"
+            }
+          ],
+          "timeout_seconds": 30
+        }
+      ]
+    }
+  ]
+}

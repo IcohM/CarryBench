@@ -1,0 +1,137 @@
+{
+  "operations": [
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "enable_beta"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "hosts"
+          }
+        },
+        "content"
+      ],
+      "value": "127.0.0.1 localhost\n\n##################################################################\n# Content under this line is handled by hostctl. DO NOT EDIT.\n##################################################################\n\n# profile.off beta\n# 192.0.2.2 beta_${tag}.local\n# end\n\n# profile.on delta\n192.0.2.4 delta.local\n# end\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "add_from_file"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "import.hosts"
+          }
+        },
+        "content"
+      ],
+      "value": "192.0.2.10 one_${tag}.imported\n192.0.2.11 two.imported\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "list_enabled"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "hosts"
+          }
+        },
+        "content"
+      ],
+      "value": "127.0.0.1 localhost\n\n##################################################################\n# Content under this line is handled by hostctl. DO NOT EDIT.\n##################################################################\n\n# profile.on alpha\n10.10.0.1 enabled_${tag}.local\n# end\n\n# profile.off beta\n# 10.10.1.1 c.local\n# end\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "enable_all"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "hosts"
+          }
+        },
+        "content"
+      ],
+      "value": "127.0.0.1 localhost\n\n##################################################################\n# Content under this line is handled by hostctl. DO NOT EDIT.\n##################################################################\n\n# profile.off red_${tag}\n# 2001:db8::1 red.local\n# end\n\n# profile.on green\n2001:db8::2 green.local\n# end\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "remove_domain"
+          }
+        },
+        "commands",
+        {
+          "match": {
+            "field": "id",
+            "value": "mutate"
+          }
+        },
+        "args",
+        8
+      ],
+      "value": "drop_${tag}.local"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "list_profile"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "hosts"
+          }
+        },
+        "content"
+      ],
+      "value": "127.0.0.1 localhost\n\n##################################################################\n# Content under this line is handled by hostctl. DO NOT EDIT.\n##################################################################\n\n# profile.on focus\n198.51.100.4 focus_${tag}.local\n# end\n\n# profile.off other\n# 198.51.100.6 other.local\n# end\n"
+    }
+  ],
+  "schema_version": 1
+}

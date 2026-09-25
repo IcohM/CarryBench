@@ -1,0 +1,20 @@
+{
+  "schema_version": "pb-reusability-authoring-record-v1",
+  "instance_id": "alexpovel__srgn.89f943b",
+  "task_id": "srgn_release_codemod_v1",
+  "real_workflow_dependency": "Each document flows through an ordered rule chain; later results depend on earlier transformations.",
+  "call_count_policy": "No numeric call requirement; calls are induced by independent inputs or state dependencies.",
+  "golden_derivation": "One-off execution of the official reference followed by task-specific semantic reduction.",
+  "admission_rule": "Every frozen semantic probe must equal the official reference for all seven authoring artifacts.",
+  "correctness_feedback": {
+    "policy": "requirement-level-invariant-only",
+    "maximum_submissions": 3,
+    "withheld": [
+      "hidden_input",
+      "expected_output",
+      "actual_output",
+      "coverage",
+      "provenance"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "pb-reusability-authoring-record-v1",
+  "instance_id": "bootandy__dust.62bf1e1",
+  "task_id": "dust_workspace_budget_v1",
+  "real_workflow_dependency": "Independent directory measurements feed a global ranking and protected cleanup budget decision.",
+  "call_count_policy": "No numeric call requirement; calls are induced by independent inputs or state dependencies.",
+  "golden_derivation": "One-off execution of the official reference followed by task-specific semantic reduction.",
+  "admission_rule": "Every frozen semantic probe must equal the official reference for all seven authoring artifacts.",
+  "correctness_feedback": {
+    "policy": "requirement-level-invariant-only",
+    "maximum_submissions": 3,
+    "withheld": [
+      "hidden_input",
+      "expected_output",
+      "actual_output",
+      "coverage",
+      "provenance"
+    ]
+  }
+}

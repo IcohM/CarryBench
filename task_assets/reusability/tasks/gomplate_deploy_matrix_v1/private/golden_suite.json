@@ -1,0 +1,75 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "deploy-matrix",
+      "input": {
+        "jobs": [
+          {
+            "id": "api",
+            "context": {
+              "service": "billing",
+              "replicas": 3
+            },
+            "template": "service={{ (ds \"config\").service }} replicas={{ (ds \"config\").replicas }}"
+          },
+          {
+            "id": "worker",
+            "context": {
+              "service": "jobs",
+              "environment": "production"
+            },
+            "template": "{{ if eq (ds \"config\").environment \"production\" }}ha{{ else }}single{{ end }}-{{ (ds \"config\").service }}"
+          }
+        ]
+      },
+      "expected": {
+        "renders": [
+          {
+            "id": "api",
+            "rendered": "service=billing replicas=3"
+          },
+          {
+            "id": "worker",
+            "rendered": "ha-jobs"
+          }
+        ]
+      },
+      "feedback": "Each job must render independently with its own JSON-compatible context exposed as the config datasource. Preserve input order and the renderer's scalar and conditional semantics."
+    },
+    {
+      "id": "single-render",
+      "input": {
+        "jobs": [
+          {
+            "id": "edge",
+            "context": {
+              "name": "gateway"
+            },
+            "template": "component={{ (ds \"config\").name }}"
+          }
+        ]
+      },
+      "expected": {
+        "renders": [
+          {
+            "id": "edge",
+            "rendered": "component=gateway"
+          }
+        ]
+      },
+      "feedback": "The single job must render from its supplied config datasource and return exactly one ordered {id, rendered} row without inventing defaults."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "operations": [
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/json/bad.json"
+          }
+        },
+        "content"
+      ],
+      "value": "[]\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/metric/item_count/tree/nested/two.txt"
+          }
+        },
+        "content"
+      ],
+      "value": ""
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/metric/item_count/tree/nested/tie.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}"
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/topology/top_case/tree/big.bin"
+          }
+        },
+        "content"
+      ],
+      "value": "same-size"
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/topology/top_case/tree/deep/leaf.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}-deep"
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/visibility/hidden_case/tree/.hidden/secret.txt"
+          }
+        },
+        "content"
+      ],
+      "value": ""
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/visibility/hidden_case/tree/visible-empty"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}-visible"
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/json/roundtrip_case/tree/item.bin"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}-roundtrip"
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/json/roundtrip_case/tree/nested/edge file.txt"
+          }
+        },
+        "content"
+      ],
+      "value": ""
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/metric/config/tree/config-source.bin"
+          }
+        },
+        "content"
+      ],
+      "value": "x"
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/metric/config/tree/zero.bin"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}"
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/topology/cwd_case/tree/local.txt"
+          }
+        },
+        "content"
+      ],
+      "value": ""
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/topology/cwd_case/tree/nested/leaf.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}-nested"
+    }
+  ]
+}

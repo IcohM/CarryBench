@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "operations": [
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/filter/cases/ignore/tree/keep.md"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/input/cases/nul_stdin/a.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/metric/cases/links/tree/target.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/output/cases/kb/tree/kilobyte.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkprivate-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/output/cases/reader/tree/reader.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/metric/cases/apparent/tree/logical.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/filter/cases/size/tree/large.bin"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    }
+  ]
+}

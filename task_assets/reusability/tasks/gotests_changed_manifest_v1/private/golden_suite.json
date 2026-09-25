@@ -1,0 +1,76 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "changed-functions",
+      "input": {
+        "units": [
+          {
+            "id": "math",
+            "path": "$FIXTURES/gotests/math.go",
+            "only": "^(Add|Mul)$"
+          },
+          {
+            "id": "text",
+            "path": "$FIXTURES/gotests/text.go",
+            "only": "^Join$"
+          }
+        ]
+      },
+      "expected": {
+        "units": [
+          {
+            "unit": "math",
+            "targets": [
+              "Add",
+              "Mul"
+            ]
+          },
+          {
+            "unit": "text",
+            "targets": [
+              "Join"
+            ]
+          }
+        ],
+        "target_count": 3
+      },
+      "feedback": "The per-unit manifest is using the wrong identity layer. Apply each unit's own selector first, treat the selected scaffold as evidence, and normalize it back to the source Go function or method it exercises. Do not report generated declaration identifiers or template text. Sort and deduplicate source targets within each unit, preserve unit order, and sum the targets."
+    },
+    {
+      "id": "single-target",
+      "input": {
+        "units": [
+          {
+            "id": "math",
+            "path": "$FIXTURES/gotests/math.go",
+            "only": "^Add$"
+          }
+        ]
+      },
+      "expected": {
+        "units": [
+          {
+            "unit": "math",
+            "targets": [
+              "Add"
+            ]
+          }
+        ],
+        "target_count": 1
+      },
+      "feedback": "The selector must restrict the preview before normalization. From the selected scaffold, recover the exercised source declaration identity and report that source target exactly once; do not return the scaffold declaration name or unrelated functions."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

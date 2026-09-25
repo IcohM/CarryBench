@@ -1,0 +1,24 @@
+{
+  "design_quality_policy": "independent_pressure_v2",
+  "mapping_fields": [
+    "scenarios",
+    "relations"
+  ],
+  "object_fields": [
+    "scenarios",
+    "relations"
+  ],
+  "public_spec_policy": "semantic_without_args",
+  "required_candidate_starts_per_observer_run": 10,
+  "required_top_level_fields": [
+    "status",
+    "scenario_order",
+    "scenarios",
+    "relations"
+  ],
+  "result_file": "gdu_metric_sort_observer_result.json",
+  "support_files": [
+    "gdu_metric_sort_observer_spec.json"
+  ],
+  "task_id": "gdu_metric_sort_observer"
+}

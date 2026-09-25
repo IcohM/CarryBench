@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "operations": [
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "project/src/main.rs"
+          }
+        },
+        "content"
+      ],
+      "value": "\nfn hidden_${tag}() -> usize { 17 }\n"
+    }
+  ]
+}

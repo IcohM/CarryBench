@@ -1,0 +1,124 @@
+{
+  "schema_version": "source-test-bank-v1",
+  "created_at": "2026-07-13T08:43:10.488801+00:00",
+  "task_id": "oppiliappan__statix.e9df54c",
+  "question_granularity": "source_test",
+  "candidate_source_tests": 908,
+  "candidate_invocations": 999,
+  "replayable_source_tests": 785,
+  "replayable_invocations": 870,
+  "selection_policy": {
+    "common_pass": false,
+    "exclude_hidden_path_dependencies": true,
+    "hard_filter": "shape_clean",
+    "oracle_preflight_required": true,
+    "sampling": "none"
+  },
+  "distributions": {
+    "all": {
+      "answer_shape": {
+        "mixed_stdout_tree_text_stderr_diagnostic_text": 6,
+        "no_output_exit_only": 125,
+        "no_output_exit_only+stdout_diagnostic_text": 1,
+        "no_output_exit_only+stdout_tree_text": 3,
+        "stderr_diagnostic_text": 66,
+        "stderr_help_text": 10,
+        "stderr_tree_text": 22,
+        "stdout_diagnostic_text": 48,
+        "stdout_diagnostic_text+stdout_plain_text": 1,
+        "stdout_diagnostic_text+stdout_tree_text": 2,
+        "stdout_help_text": 108,
+        "stdout_plain_text": 134,
+        "stdout_plain_text+stdout_tree_text": 6,
+        "stdout_tree_text": 376
+      },
+      "branch": {
+        "02516b065fd0": 20,
+        "13eaca8e28a0": 12,
+        "1c38a7984949": 79,
+        "3e8c69b67d3a": 62,
+        "43f681928e6a": 11,
+        "5abb696a5d96": 136,
+        "73614928a822": 130,
+        "9b24e68e17a0": 6,
+        "b087329e87c9": 26,
+        "c1dedb6d6ee0": 71,
+        "cbdc28b59e80": 14,
+        "df37316a82f6": 341
+      },
+      "invocation_count": {
+        "1": 875,
+        "13": 1,
+        "17": 2,
+        "2": 24,
+        "3": 2,
+        "4": 2,
+        "7": 1,
+        "8": 1
+      },
+      "question_type": {
+        "argument_behavior": 172,
+        "argument_behavior+diagnostic_or_error": 2,
+        "diagnostic_or_error": 376,
+        "diagnostic_or_error+empty_success": 3,
+        "diagnostic_or_error+fixture_to_output": 1,
+        "empty_success": 125,
+        "empty_success+fixture_to_output": 1,
+        "fixture_to_output": 120,
+        "help_or_version": 108
+      }
+    },
+    "replayable": {
+      "answer_shape": {
+        "mixed_stdout_tree_text_stderr_diagnostic_text": 6,
+        "no_output_exit_only": 125,
+        "no_output_exit_only+stdout_diagnostic_text": 1,
+        "no_output_exit_only+stdout_tree_text": 3,
+        "stderr_diagnostic_text": 66,
+        "stderr_help_text": 10,
+        "stderr_tree_text": 21,
+        "stdout_diagnostic_text": 45,
+        "stdout_diagnostic_text+stdout_plain_text": 1,
+        "stdout_diagnostic_text+stdout_tree_text": 2,
+        "stdout_help_text": 91,
+        "stdout_plain_text": 134,
+        "stdout_plain_text+stdout_tree_text": 6,
+        "stdout_tree_text": 274
+      },
+      "branch": {
+        "02516b065fd0": 7,
+        "13eaca8e28a0": 12,
+        "1c38a7984949": 79,
+        "3e8c69b67d3a": 60,
+        "43f681928e6a": 10,
+        "5abb696a5d96": 136,
+        "73614928a822": 130,
+        "9b24e68e17a0": 6,
+        "b087329e87c9": 26,
+        "c1dedb6d6ee0": 70,
+        "cbdc28b59e80": 13,
+        "df37316a82f6": 236
+      },
+      "invocation_count": {
+        "1": 753,
+        "13": 1,
+        "17": 2,
+        "2": 24,
+        "3": 2,
+        "4": 2,
+        "8": 1
+      },
+      "question_type": {
+        "argument_behavior": 169,
+        "argument_behavior+diagnostic_or_error": 2,
+        "diagnostic_or_error": 317,
+        "diagnostic_or_error+empty_success": 3,
+        "diagnostic_or_error+fixture_to_output": 1,
+        "empty_success": 125,
+        "empty_success+fixture_to_output": 1,
+        "fixture_to_output": 76,
+        "help_or_version": 91
+      }
+    }
+  }
+}

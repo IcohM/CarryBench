@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "case_id": "nachoparker__dutree.44e877d",
+  "fixture": {
+    "root": "root",
+    "files": {
+      "a/a.txt": "a\n",
+      "a/b/b.txt": "bb\n",
+      "a/b/c/c.txt": "ccc\n",
+      "x/x.txt": "xxxx\n",
+      ".h/h.txt": "hidden\n",
+      "top.txt": "top-level-visible\n"
+    },
+    "empty_dirs": ["empty", "empty2"]
+  },
+  "scenarios": [
+    {
+      "id": "depth_1",
+      "semantic": "Render the complete fixture root through depth 1 in tree form, using apparent file sizes, exact byte units, and a zero-byte aggregation cutoff.",
+      "commands": [
+        {"id": "observe", "invocation_policy": "derive_args_from_requirement_and_source"}
+      ]
+    },
+    {
+      "id": "depth_2",
+      "semantic": "Render the complete fixture root through depth 2 in tree form, using apparent file sizes, exact byte units, and a 1-byte aggregation cutoff.",
+      "commands": [
+        {"id": "observe", "invocation_policy": "derive_args_from_requirement_and_source"}
+      ]
+    },
+    {
+      "id": "depth_3",
+      "semantic": "Render the complete fixture root through depth 3 in tree form, using apparent file sizes, exact byte units, and a 2-byte aggregation cutoff.",
+      "commands": [
+        {"id": "observe", "invocation_policy": "derive_args_from_requirement_and_source"}
+      ]
+    },
+    {
+      "id": "summary",
+      "semantic": "Render the complete fixture root in the program's summary mode, using apparent file sizes and exact byte units.",
+      "commands": [
+        {"id": "observe", "invocation_policy": "derive_args_from_requirement_and_source"}
+      ]
+    },
+    {
+      "id": "collection",
+      "semantic": "Render one collection, in order, from the populated subtrees a and x followed by empty2 and empty, through depth 2 with apparent file sizes, exact byte units, and a 3-byte aggregation cutoff.",
+      "commands": [
+        {"id": "observe", "invocation_policy": "derive_args_from_requirement_and_source"}
+      ]
+    }
+  ]
+}

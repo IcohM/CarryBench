@@ -1,0 +1,256 @@
+{
+  "observer_schema_version": 1,
+  "case_id": "canop__rhit.ae90bcb",
+  "description": "Rhit compatibility observer D mixes independent input, filtering, projection, topology, configuration, or diagnostic fault domains.",
+  "fixture": {
+    "directories": [],
+    "files": [
+      {
+        "path": "panel_inputs/algebra/cases/disjunction/access.log",
+        "content": "10.15.0.1 - - [05/Feb/2024:13:00:00 +0000] \"GET /api/item HTTP/1.1\" 200 111 \"-\" \"Agent\"\n10.15.0.2 - - [05/Feb/2024:13:10:00 +0000] \"GET /download/file HTTP/1.1\" 200 25 \"-\" \"Agent\"\n10.15.0.3 - - [05/Feb/2024:13:20:00 +0000] \"GET /other HTTP/1.1\" 200 26 \"-\" \"Agent\"\n"
+      },
+      {
+        "path": "panel_inputs/trend/cases/hits/access.log",
+        "content": "10.41.0.1 - - [01/May/2024:09:00:00 +0000] \"GET /popular HTTP/1.1\" 200 111 \"-\" \"Agent\"\n10.41.0.2 - - [01/May/2024:09:10:00 +0000] \"GET /popular HTTP/1.1\" 200 51 \"-\" \"Agent\"\n10.41.0.3 - - [01/May/2024:09:20:00 +0000] \"GET /single HTTP/1.1\" 200 52 \"-\" \"Agent\"\n"
+      },
+      {
+        "path": "panel_inputs/axis/cases/method/logs/access.log",
+        "content": "10.4.0.1 - - [12/Jan/2024:10:00:00 +0000] \"get /method-hit HTTP/1.1\" 201 111 \"-\" \"Agent\"\n10.4.0.2 - - [12/Jan/2024:10:10:00 +0000] \"POST /method-other HTTP/1.1\" 201 14 \"-\" \"Agent\"\n"
+      },
+      {
+        "path": "panel_inputs/algebra/cases/combined/access.log",
+        "content": "10.16.0.1 - - [06/Feb/2024:14:00:00 +0000] \"GET /combined HTTP/1.1\" 200 111 \"-\" \"Agent\"\n10.16.0.2 - - [06/Feb/2024:14:10:00 +0000] \"POST /combined HTTP/1.1\" 404 27 \"-\" \"Agent\"\n"
+      },
+      {
+        "path": "panel_inputs/trend/cases/changes/access.log",
+        "content": "10.46.0.1 - - [06/May/2024:14:00:00 +0000] \"GET /trend HTTP/1.1\" 200 111 \"https://ref/old\" \"Agent\"\n10.46.0.1 - - [07/May/2024:14:00:00 +0000] \"GET /trend HTTP/1.1\" 200 56 \"https://ref/new\" \"Agent\"\n10.46.0.2 - - [07/May/2024:14:10:00 +0000] \"GET /new HTTP/1.1\" 200 57 \"https://ref/new\" \"Agent\"\n"
+      },
+      {
+        "path": "panel_inputs/projection/cases/default/logs/access.log",
+        "content": "10.23.0.1 - - [13/Mar/2024:12:00:00 +0000] \"GET /table-a HTTP/1.1\" 200 111 \"-\" \"Agent\"\n10.23.0.2 - - [13/Mar/2024:12:10:00 +0000] \"GET /table-b HTTP/1.1\" 404 32 \"-\" \"Agent\"\n"
+      }
+    ],
+    "symlinks": []
+  },
+  "normalization": {
+    "strip_ansi": true,
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": []
+  },
+  "scenarios": [
+    {
+      "id": "algebra_path_disjunction",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "--color",
+            "no",
+            "--silent-load",
+            "--no-name-check",
+            "-o",
+            "tables",
+            "-p",
+            "api | download",
+            "-f",
+            "path",
+            "{ROOT}/panel_inputs/algebra/cases/disjunction/access.log"
+          ],
+          "observations": [
+            {
+              "id": "stdout_lines",
+              "source": "stdout",
+              "format": "lines"
+            },
+            {
+              "id": "stderr_raw",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "path_logic.disjunction"
+    },
+    {
+      "id": "trend_hits_rank",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "--color",
+            "no",
+            "--silent-load",
+            "--no-name-check",
+            "-o",
+            "tables",
+            "-f",
+            "path",
+            "-a",
+            "-k",
+            "hits",
+            "-l",
+            "2",
+            "{ROOT}/panel_inputs/trend/cases/hits/access.log"
+          ],
+          "observations": [
+            {
+              "id": "stdout_lines",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "ranking.hits"
+    },
+    {
+      "id": "axis_method",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "--color",
+            "no",
+            "--silent-load",
+            "--no-name-check",
+            "-o",
+            "csv",
+            "-m",
+            "GET",
+            "{ROOT}/panel_inputs/axis/cases/method/logs"
+          ],
+          "observations": [
+            {
+              "id": "stdout_csv",
+              "source": "stdout",
+              "format": "csv",
+              "header": true
+            }
+          ]
+        }
+      ],
+      "fault_domain": "method.http_method"
+    },
+    {
+      "id": "algebra_combined_fields",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "--color",
+            "no",
+            "--silent-load",
+            "--no-name-check",
+            "-o",
+            "raw",
+            "-m",
+            "GET",
+            "-p",
+            "combined",
+            "-s",
+            "2xx",
+            "{ROOT}/panel_inputs/algebra/cases/combined/access.log"
+          ],
+          "observations": [
+            {
+              "id": "stdout_raw",
+              "source": "stdout",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "composition.cross_field"
+    },
+    {
+      "id": "ingest_missing_path",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "--color",
+            "no",
+            "--silent-load",
+            "--no-name-check",
+            "-o",
+            "json",
+            "{ROOT}/panel_inputs/ingest/cases/missing/access.log"
+          ],
+          "observations": [
+            {
+              "id": "stderr_raw",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "diagnostic.missing_path"
+    },
+    {
+      "id": "trend_changes",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "--color",
+            "no",
+            "--silent-load",
+            "--no-name-check",
+            "-o",
+            "tables",
+            "-f",
+            "path+ref+ip",
+            "-a",
+            "-c",
+            "-l",
+            "2",
+            "{ROOT}/panel_inputs/trend/cases/changes/access.log"
+          ],
+          "observations": [
+            {
+              "id": "stdout_raw",
+              "source": "stdout",
+              "format": "raw"
+            },
+            {
+              "id": "stderr_raw",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "change.projection"
+    },
+    {
+      "id": "projection_default_tables",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "--color",
+            "no",
+            "--silent-load",
+            "--no-name-check",
+            "-o",
+            "tables",
+            "-l",
+            "1",
+            "{ROOT}/panel_inputs/projection/cases/default/logs"
+          ],
+          "observations": [
+            {
+              "id": "stdout_raw",
+              "source": "stdout",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "table.default_projection"
+    }
+  ],
+  "relations": []
+}

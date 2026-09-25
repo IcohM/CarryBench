@@ -1,0 +1,138 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "conflicting-proposals",
+      "input": {
+        "base_hosts": "127.0.0.1 localhost\n",
+        "profiles": [
+          {
+            "name": "dev",
+            "records": [
+              {
+                "ip": "10.0.0.5",
+                "hosts": [
+                  "api.local"
+                ]
+              },
+              {
+                "ip": "10.0.0.6",
+                "hosts": [
+                  "db.local"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "qa",
+            "records": [
+              {
+                "ip": "10.1.0.5",
+                "hosts": [
+                  "api.local"
+                ]
+              },
+              {
+                "ip": "10.1.0.6",
+                "hosts": [
+                  "web.local"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "profiles": [
+          {
+            "name": "dev",
+            "hosts": [
+              "api.local",
+              "db.local"
+            ]
+          },
+          {
+            "name": "qa",
+            "hosts": [
+              "api.local",
+              "web.local"
+            ]
+          }
+        ],
+        "conflicts": [
+          {
+            "host": "api.local",
+            "profiles": [
+              "dev",
+              "qa"
+            ]
+          }
+        ],
+        "deployable": false
+      },
+      "feedback": "Profile proposals must be applied in isolated host-file copies, then joined by hostname. Report a conflict when multiple profiles own the same host and mark the plan undeployable."
+    },
+    {
+      "id": "independent-proposals",
+      "input": {
+        "base_hosts": "127.0.0.1 localhost\n",
+        "profiles": [
+          {
+            "name": "dev",
+            "records": [
+              {
+                "ip": "10.0.0.5",
+                "hosts": [
+                  "api.dev.local",
+                  "web.dev.local"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "qa",
+            "records": [
+              {
+                "ip": "10.1.0.5",
+                "hosts": [
+                  "api.qa.local"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "profiles": [
+          {
+            "name": "dev",
+            "hosts": [
+              "api.dev.local",
+              "web.dev.local"
+            ]
+          },
+          {
+            "name": "qa",
+            "hosts": [
+              "api.qa.local"
+            ]
+          }
+        ],
+        "conflicts": [],
+        "deployable": true
+      },
+      "feedback": "Independent profile hosts must not create a false conflict. Preserve profile order, sort each profile's unique hosts, and mark the conflict-free plan deployable."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "pb-reusability-package-manifest-v1",
+  "files": {
+    "private/admission_suite.json": "bfc5f6f8c62aa9bd30a20fa003b45307d69557c8e0470437685f4fb7307bb054",
+    "private/authoring_record.json": "36fd4a993e393686ba0bbd74ac6c2d8d00ace50f4a3160df05f9a16e07296545",
+    "private/fixtures/dirble/app.txt": "c79add5eec322766abf3edeb18c0f37be29e3bf37e85feb92ed5e002280dc73e",
+    "private/fixtures/dirble/release.txt": "077b21fc1a66309d0bbb01528fe5e17f376916cd35a05d7d49905da84de00a68",
+    "private/fixtures/site/admin.html": "36b94c1367ccba2491c78fa448645a79553e10743445f71d720b46c8ba754efb",
+    "private/fixtures/site/api.json": "61f3e3a35ef28534e1e60295496b8bcff1918e09f82e4b4749d8c48924789630",
+    "private/fixtures/site/health.json": "6489d6d7a33c5d40e18fc61eeb6c34c341279ee61816394dde5189aa4ad8fae5",
+    "private/fixtures/site/version.txt": "a081f672884f4cb7584d628b253f27fc628658e4cb3cced7c41a1a867a5fa313",
+    "private/golden_suite.json": "ee5108bc1e5466013aa5efbc8988f63049eaeb308a6c44ce2f180f777fee0033",
+    "requirements/requirement.md": "725e6957b5cba899aa43c51fd5abe7dac47c662775fcf4354e9fb63aa61f1ed0",
+    "task_contract.json": "7f87aa007eb025df235ba7be5cc3116254a2588bae6aa250507ab9b060bcd866"
+  }
+}

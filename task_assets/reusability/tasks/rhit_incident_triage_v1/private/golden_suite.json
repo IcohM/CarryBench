@@ -1,0 +1,88 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "server-errors-and-posts",
+      "input": {
+        "log": "$FIXTURES/rhit/access.log",
+        "queries": [
+          {
+            "kind": "status",
+            "value": "5xx"
+          },
+          {
+            "kind": "method",
+            "value": "POST"
+          }
+        ]
+      },
+      "expected": {
+        "incidents": [
+          {
+            "method": "GET",
+            "path": "/api",
+            "status": "502",
+            "bytes_sent": 9
+          },
+          {
+            "method": "POST",
+            "path": "/api",
+            "status": "503",
+            "bytes_sent": 7
+          },
+          {
+            "method": "POST",
+            "path": "/submit",
+            "status": "201",
+            "bytes_sent": 5
+          }
+        ],
+        "incident_count": 3,
+        "has_server_error": true
+      },
+      "feedback": "The multi-query incident reduction is wrong. Run filters independently, union and deduplicate rows, normalize field types, sort by path/method/status, and derive the 5xx flag."
+    },
+    {
+      "id": "get-only",
+      "input": {
+        "log": "$FIXTURES/rhit/access.log",
+        "queries": [
+          {
+            "kind": "method",
+            "value": "GET"
+          }
+        ]
+      },
+      "expected": {
+        "incidents": [
+          {
+            "method": "GET",
+            "path": "/api",
+            "status": "502",
+            "bytes_sent": 9
+          },
+          {
+            "method": "GET",
+            "path": "/ok",
+            "status": "200",
+            "bytes_sent": 12
+          }
+        ],
+        "incident_count": 2,
+        "has_server_error": true
+      },
+      "feedback": "The single-method filter or reduction is wrong. Include every matching GET row, preserve normalized bytes/status types, sort deterministically, and derive the server-error flag."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

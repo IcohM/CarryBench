@@ -1,0 +1,112 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "release",
+      "input": {
+        "rules": [
+          {
+            "id": "promote",
+            "scope": "draft",
+            "literal": true,
+            "action": "upper"
+          },
+          {
+            "id": "version",
+            "scope": "v1",
+            "literal": true,
+            "action": "replace",
+            "replacement": "v2"
+          },
+          {
+            "id": "rename",
+            "scope": "legacy_api",
+            "literal": true,
+            "action": "replace",
+            "replacement": "stable_api"
+          }
+        ],
+        "documents": [
+          {
+            "id": "notes",
+            "text": "draft: legacy_api moves to v1"
+          },
+          {
+            "id": "clean",
+            "text": "stable_api already uses v2"
+          }
+        ]
+      },
+      "expected": {
+        "documents": [
+          {
+            "id": "notes",
+            "result": "DRAFT: stable_api moves to v2",
+            "changed_by": [
+              "promote",
+              "version",
+              "rename"
+            ]
+          },
+          {
+            "id": "clean",
+            "result": "stable_api already uses v2",
+            "changed_by": []
+          }
+        ],
+        "changed_documents": 1
+      },
+      "feedback": "The ordered multi-rule transformation is wrong. Feed each rule the previous rule's result, preserve document and rule order, include only rules that changed a document, and count changed documents rather than edits."
+    },
+    {
+      "id": "mixed-case",
+      "input": {
+        "rules": [
+          {
+            "id": "lower-env",
+            "scope": "PROD",
+            "literal": true,
+            "action": "lower"
+          },
+          {
+            "id": "ticket",
+            "scope": "BUG-[0-9]+",
+            "action": "replace",
+            "replacement": "resolved"
+          }
+        ],
+        "documents": [
+          {
+            "id": "config",
+            "text": "PROD BUG-204 PROD"
+          }
+        ]
+      },
+      "expected": {
+        "documents": [
+          {
+            "id": "config",
+            "result": "prod resolved prod",
+            "changed_by": [
+              "lower-env",
+              "ticket"
+            ]
+          }
+        ],
+        "changed_documents": 1
+      },
+      "feedback": "Literal case conversion and regex replacement do not compose as specified. Apply the literal rule to every occurrence before applying the non-literal replacement rule."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "operations": [
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files"
+      ],
+      "value": [
+        {
+          "path": "panel_inputs/filter/cases/name/tree/cache/blob.bin",
+          "content": "cache-cache-cache\n"
+        },
+        {
+          "path": "panel_inputs/filter/cases/name/tree/keep/keep.txt",
+          "content": "keep-name\n"
+        },
+        {
+          "path": "panel_inputs/input/cases/partial/present.txt",
+          "content": "partial-present\n"
+        },
+        {
+          "path": "panel_inputs/metric/cases/count/tree/a.txt",
+          "content": "count-a\n"
+        },
+        {
+          "path": "panel_inputs/metric/cases/count/tree/deep/b.txt",
+          "content": "count-b\n"
+        },
+        {
+          "path": "panel_inputs/output/cases/reverse/tree/a.txt",
+          "content": "reverse-a\n"
+        },
+        {
+          "path": "panel_inputs/output/cases/reverse/tree/deep/b.txt",
+          "content": "reverse-b-long\n"
+        },
+        {
+          "path": "panel_inputs/filter/cases/include/tree/alpha.txt",
+          "content": "alpha-include\n"
+        },
+        {
+          "path": "panel_inputs/filter/cases/include/tree/beta.log",
+          "content": "beta-include-log\n"
+        },
+        {
+          "path": "panel_inputs/input/cases/single/tree/a.txt",
+          "content": "single-source-private\n"
+        },
+        {
+          "path": "panel_inputs/output/cases/error/tree/input.txt",
+          "content": "output-error\n"
+        },
+        {
+          "path": "panel_inputs/metric/cases/count/tree/private-${tag}.txt",
+          "content": "private-count-${tag}\n"
+        }
+      ]
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/filter/cases/name/tree/keep/keep.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/input/cases/partial/present.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/metric/cases/count/tree/a.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/output/cases/reverse/tree/a.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/filter/cases/include/tree/alpha.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/input/cases/single/tree/a.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "input_partial_missing"
+          }
+        },
+        "commands",
+        {
+          "match": {
+            "field": "id",
+            "value": "probe"
+          }
+        },
+        "args",
+        5
+      ],
+      "value": "{ROOT}/panel_inputs/input/cases/partial/private-missing-${tag}.txt"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "output_invalid_output_format"
+          }
+        },
+        "commands",
+        {
+          "match": {
+            "field": "id",
+            "value": "probe"
+          }
+        },
+        "args",
+        2
+      ],
+      "value": "private-${tag}"
+    }
+  ]
+}

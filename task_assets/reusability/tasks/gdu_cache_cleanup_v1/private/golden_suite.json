@@ -1,0 +1,87 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "cache-pressure",
+      "input": {
+        "candidates": [
+          {
+            "id": "compiler",
+            "path": "$FIXTURES/gdu/compiler"
+          },
+          {
+            "id": "npm",
+            "path": "$FIXTURES/gdu/npm"
+          },
+          {
+            "id": "docs",
+            "path": "$FIXTURES/gdu/docs"
+          }
+        ],
+        "budget_bytes": 90000,
+        "protected": []
+      },
+      "expected": {
+        "ranked_candidates": [
+          "compiler",
+          "npm",
+          "docs"
+        ],
+        "over_budget": true,
+        "remove": [
+          "compiler"
+        ],
+        "budget_met_after_plan": true
+      },
+      "feedback": "The cache plan is wrong. Use non-interactive apparent-size summaries, rank all caches by size with the id tie-break, and remove eligible caches only until the budget is met."
+    },
+    {
+      "id": "protect-compiler",
+      "input": {
+        "candidates": [
+          {
+            "id": "compiler",
+            "path": "$FIXTURES/gdu/compiler"
+          },
+          {
+            "id": "npm",
+            "path": "$FIXTURES/gdu/npm"
+          },
+          {
+            "id": "docs",
+            "path": "$FIXTURES/gdu/docs"
+          }
+        ],
+        "budget_bytes": 120000,
+        "protected": [
+          "compiler"
+        ]
+      },
+      "expected": {
+        "ranked_candidates": [
+          "compiler",
+          "npm",
+          "docs"
+        ],
+        "over_budget": true,
+        "remove": [
+          "npm",
+          "docs"
+        ],
+        "budget_met_after_plan": true
+      },
+      "feedback": "A protected high-ranked cache must remain. Continue through the ranked unprotected caches in order and update the remaining total after every planned removal."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

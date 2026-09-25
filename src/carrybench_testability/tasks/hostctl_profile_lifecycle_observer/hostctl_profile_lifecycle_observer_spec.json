@@ -1,0 +1,262 @@
+{
+  "case_id": "guumaster__hostctl.d6d9699",
+  "description": "Hostctl compatibility observer B covers the declared behavior set below.",
+  "fixture": {
+    "directories": [],
+    "files": [],
+    "symlinks": []
+  },
+  "normalization": {
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": [],
+    "strip_ansi": true
+  },
+  "observer_schema_version": 1,
+  "relations": [],
+  "scenarios": [
+    {
+      "commands": [
+        {
+          "args": [
+            "--host-file",
+            "{ROOT}/hosts",
+            "--out",
+            "json",
+            "enable",
+            "beta"
+          ],
+          "cwd": ".",
+          "id": "mutate",
+          "observations": [
+            {
+              "format": "json",
+              "id": "result",
+              "source": "stdout"
+            }
+          ],
+          "timeout_seconds": 30
+        }
+      ],
+      "fault_domain": "single_profile_enable_transition",
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "127.0.0.1 localhost\n\n##################################################################\n# Content under this line is handled by hostctl. DO NOT EDIT.\n##################################################################\n\n# profile.off beta\n# 192.0.2.2 beta-one.local\n# 192.0.2.3 beta-two.local\n# end\n\n# profile.on delta\n192.0.2.4 delta.local\n# end\n",
+            "encoding": "utf-8",
+            "path": "hosts"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "enable_beta"
+    },
+    {
+      "commands": [
+        {
+          "args": [
+            "--host-file",
+            "{ROOT}/hosts",
+            "--raw",
+            "add",
+            "imported",
+            "--from",
+            "{ROOT}/import.hosts"
+          ],
+          "cwd": ".",
+          "id": "mutate",
+          "observations": [
+            {
+              "format": "lines",
+              "id": "hosts",
+              "path": "hosts",
+              "source": "file"
+            }
+          ],
+          "timeout_seconds": 30
+        }
+      ],
+      "fault_domain": "hosts_import_parsing",
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "127.0.0.1 localhost\n\n##################################################################\n# Content under this line is handled by hostctl. DO NOT EDIT.\n##################################################################\n\n# profile.off cold\n# 10.2.0.1 cold.local\n# end\n",
+            "encoding": "utf-8",
+            "path": "hosts"
+          },
+          {
+            "content": "192.0.2.10 one.imported\n192.0.2.11 two.imported alias.imported\n",
+            "encoding": "utf-8",
+            "path": "import.hosts"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "add_from_file"
+    },
+    {
+      "commands": [
+        {
+          "args": [
+            "--host-file",
+            "{ROOT}/hosts",
+            "--raw",
+            "--column",
+            "profile,domain",
+            "list",
+            "enabled"
+          ],
+          "cwd": ".",
+          "id": "read",
+          "observations": [
+            {
+              "delimiter": "\t",
+              "format": "csv",
+              "header": true,
+              "id": "rows",
+              "source": "stdout"
+            }
+          ],
+          "timeout_seconds": 30
+        }
+      ],
+      "fault_domain": "list_enabled_filter",
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "127.0.0.1 localhost\n192.0.2.1 default.local alias.local\n\n##################################################################\n# Content under this line is handled by hostctl. DO NOT EDIT.\n##################################################################\n\n# profile.on alpha\n10.10.0.1 a.local\n10.10.0.2 b.local\n# end\n\n# profile.off beta\n# 10.10.1.1 c.local\n# end\n\n# profile.on gamma\n2001:db8::4 ipv6.local\n# end\n",
+            "encoding": "utf-8",
+            "path": "hosts"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "list_enabled"
+    },
+    {
+      "commands": [
+        {
+          "args": [
+            "--host-file",
+            "hosts",
+            "--out",
+            "markdown",
+            "enable",
+            "--all"
+          ],
+          "cwd": ".",
+          "id": "mutate",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "result",
+              "source": "stdout"
+            }
+          ],
+          "timeout_seconds": 30
+        }
+      ],
+      "fault_domain": "all_enable_transition",
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "127.0.0.1 localhost\n\n##################################################################\n# Content under this line is handled by hostctl. DO NOT EDIT.\n##################################################################\n\n# profile.off red\n# 2001:db8::1 red.local\n# end\n\n# profile.on green\n2001:db8::2 green.local\n# end\n",
+            "encoding": "utf-8",
+            "path": "hosts"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "enable_all"
+    },
+    {
+      "commands": [
+        {
+          "args": [
+            "--host-file",
+            "hosts",
+            "--raw",
+            "--column",
+            "profile,domain",
+            "remove",
+            "domains",
+            "alpha",
+            "drop.local"
+          ],
+          "cwd": ".",
+          "id": "mutate",
+          "observations": [
+            {
+              "delimiter": "\t",
+              "format": "csv",
+              "header": true,
+              "id": "result",
+              "source": "stdout"
+            }
+          ],
+          "timeout_seconds": 30
+        }
+      ],
+      "fault_domain": "domain_removal",
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "127.0.0.1 localhost\n\n##################################################################\n# Content under this line is handled by hostctl. DO NOT EDIT.\n##################################################################\n\n# profile.on alpha\n10.5.0.1 keep.local\n10.5.0.2 drop.local\n# end\n",
+            "encoding": "utf-8",
+            "path": "hosts"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "remove_domain"
+    },
+    {
+      "commands": [
+        {
+          "args": [
+            "--host-file",
+            "../hosts",
+            "--out",
+            "json",
+            "list",
+            "focus"
+          ],
+          "cwd": "work",
+          "id": "read",
+          "observations": [
+            {
+              "format": "json",
+              "id": "rows",
+              "source": "stdout"
+            },
+            {
+              "format": "raw",
+              "id": "verbatim",
+              "source": "stdout"
+            }
+          ],
+          "timeout_seconds": 30
+        }
+      ],
+      "fault_domain": "list_named_profile_filter",
+      "fixture": {
+        "directories": [
+          "work"
+        ],
+        "files": [
+          {
+            "content": "127.0.0.1 localhost\n\n##################################################################\n# Content under this line is handled by hostctl. DO NOT EDIT.\n##################################################################\n\n# profile.on focus\n198.51.100.4 one.focus\n198.51.100.5 two.focus\n# end\n\n# profile.off other\n# 198.51.100.6 other.local\n# end\n",
+            "encoding": "utf-8",
+            "path": "hosts"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "list_profile"
+    }
+  ]
+}

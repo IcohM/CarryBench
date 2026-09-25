@@ -1,0 +1,453 @@
+{
+  "observer_schema_version": 1,
+  "case_id": "dundee__gdu.ede21d2",
+  "description": "Gdu observer: complete tree enumeration, metric/tie ordering, hidden-entry boundaries, and JSON export/import consistency.",
+  "fixture": {
+    "directories": [],
+    "files": [
+      {
+        "path": "panel_inputs/json/bad.json",
+        "content": "{\"items\":[1,2,]}\n"
+      },
+      {
+        "path": "panel_inputs/metric/item_count/tree/nested/two.txt",
+        "content": "two"
+      },
+      {
+        "path": "panel_inputs/metric/item_count/tree/nested/empty.txt",
+        "content": ""
+      },
+      {
+        "path": "panel_inputs/metric/item_count/tree/nested/tie.txt",
+        "content": "two"
+      },
+      {
+        "path": "panel_inputs/metric/item_count/tree/one.txt",
+        "content": "one"
+      },
+      {
+        "path": "panel_inputs/topology/top_case/tree/a.txt",
+        "content": "a"
+      },
+      {
+        "path": "panel_inputs/topology/top_case/tree/big.bin",
+        "content": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+      },
+      {
+        "path": "panel_inputs/topology/top_case/tree/middle.log",
+        "content": "middle-value"
+      },
+      {
+        "path": "panel_inputs/topology/top_case/tree/tie-a.txt",
+        "content": "same-size"
+      },
+      {
+        "path": "panel_inputs/topology/top_case/tree/tie-b.txt",
+        "content": "same-size"
+      },
+      {
+        "path": "panel_inputs/topology/top_case/tree/deep/leaf.txt",
+        "content": "deep-edge"
+      },
+      {
+        "path": "panel_inputs/visibility/hidden_case/tree/.hidden/secret.txt",
+        "content": "hidden-secret-payload-long"
+      },
+      {
+        "path": "panel_inputs/visibility/hidden_case/tree/.hidden/empty",
+        "content": ""
+      },
+      {
+        "path": "panel_inputs/visibility/hidden_case/tree/visible.txt",
+        "content": "hidden-control-visible"
+      },
+      {
+        "path": "panel_inputs/visibility/hidden_case/tree/visible-empty",
+        "content": ""
+      },
+      {
+        "path": "panel_inputs/json/roundtrip_case/tree/item.bin",
+        "content": "roundtrip-payload-123"
+      },
+      {
+        "path": "panel_inputs/json/roundtrip_case/tree/empty.bin",
+        "content": ""
+      },
+      {
+        "path": "panel_inputs/json/roundtrip_case/tree/nested/edge file.txt",
+        "content": "space-name"
+      },
+      {
+        "path": "panel_inputs/metric/config/tree/config-source.bin",
+        "content": "config-source-payload"
+      },
+      {
+        "path": "panel_inputs/metric/config/tree/zero.bin",
+        "content": ""
+      },
+      {
+        "path": "panel_inputs/topology/cwd_case/tree/local.txt",
+        "content": "relative-cwd-payload"
+      },
+      {
+        "path": "panel_inputs/topology/cwd_case/tree/nested/leaf.txt",
+        "content": "relative-nested"
+      }
+    ],
+    "symlinks": []
+  },
+  "normalization": {
+    "strip_ansi": true,
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": [
+      {
+        "pattern": "\"timestamp\"\\s*:\\s*[0-9]+",
+        "replacement": "\"timestamp\":0"
+      },
+      {
+        "pattern": "\"mtime\"\\s*:\\s*[0-9]+",
+        "replacement": "\"mtime\":0"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "json_invalid_import",
+      "commands": [
+        {
+          "id": "import",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "-f",
+            "{ROOT}/panel_inputs/json/bad.json"
+          ],
+          "observations": [
+            {
+              "id": "projection",
+              "source": "stdout",
+              "format": "raw"
+            },
+            {
+              "id": "diagnostic",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "json.invalid_document"
+    },
+    {
+      "id": "metric_item_count",
+      "commands": [
+        {
+          "id": "scan",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "-C",
+            "--depth",
+            "3",
+            "{ROOT}/panel_inputs/metric/item_count/tree"
+          ],
+          "observations": [
+            {
+              "id": "listing",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "metadata.item_count"
+    },
+    {
+      "id": "topology_summarize_tree",
+      "commands": [
+        {
+          "id": "scan",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "-s",
+            "{ROOT}/panel_inputs/topology/top_case/tree"
+          ],
+          "observations": [
+            {
+              "id": "listing",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "output.summarize"
+    },
+    {
+      "id": "visibility_no_hidden",
+      "commands": [
+        {
+          "id": "scan",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "-H",
+            "--depth",
+            "4",
+            "-s",
+            "-o",
+            "{ROOT}/panel_inputs/visibility/no_hidden.json",
+            "{ROOT}/panel_inputs/visibility/hidden_case/tree"
+          ],
+          "observations": [
+            {
+              "id": "document",
+              "source": "file",
+              "format": "json",
+              "path": "panel_inputs/visibility/no_hidden.json"
+            },
+            {
+              "id": "summary",
+              "source": "stdout",
+              "format": "raw"
+            },
+            {
+              "id": "diagnostic",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "visibility.no_hidden"
+    },
+    {
+      "id": "json_roundtrip",
+      "commands": [
+        {
+          "id": "export",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "-s",
+            "-o",
+            "{ROOT}/panel_inputs/json/roundtrip.json",
+            "{ROOT}/panel_inputs/json/roundtrip_case/tree"
+          ],
+          "observations": [
+            {
+              "id": "archive",
+              "source": "file",
+              "format": "json",
+              "path": "panel_inputs/json/roundtrip.json"
+            },
+            {
+              "id": "summary",
+              "source": "stdout",
+              "format": "raw"
+            },
+            {
+              "id": "diagnostic",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ]
+        },
+        {
+          "id": "import",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "--depth",
+            "3",
+            "-f",
+            "{ROOT}/panel_inputs/json/roundtrip.json"
+          ],
+          "observations": [
+            {
+              "id": "projection",
+              "source": "stdout",
+              "format": "raw"
+            },
+            {
+              "id": "diagnostic",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ],
+          "cwd": "panel_inputs/json/roundtrip_case/tree"
+        },
+        {
+          "id": "reexport",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "-s",
+            "-o",
+            "{ROOT}/panel_inputs/json/roundtrip_again.json",
+            "{ROOT}/panel_inputs/json/roundtrip_case/tree"
+          ],
+          "observations": [
+            {
+              "id": "archive_again",
+              "source": "file",
+              "format": "json",
+              "path": "panel_inputs/json/roundtrip_again.json"
+            },
+            {
+              "id": "summary",
+              "source": "stdout",
+              "format": "raw"
+            },
+            {
+              "id": "diagnostic",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ],
+          "cwd": "panel_inputs/json/roundtrip_case/tree"
+        }
+      ],
+      "fault_domain": "json.stateful_roundtrip"
+    },
+    {
+      "id": "metric_decimal_export",
+      "commands": [
+        {
+          "id": "scan",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "-k",
+            "--si",
+            "-s",
+            "-o",
+            "{ROOT}/panel_inputs/metric/decimal_metric.json",
+            "tree"
+          ],
+          "observations": [
+            {
+              "id": "listing",
+              "source": "stdout",
+              "format": "raw"
+            },
+            {
+              "id": "document",
+              "source": "file",
+              "format": "raw",
+              "path": "panel_inputs/metric/decimal_metric.json"
+            },
+            {
+              "id": "diagnostic",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ],
+          "cwd": "panel_inputs/metric/config"
+        },
+        {
+          "id": "import",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "-s",
+            "--depth",
+            "4",
+            "-f",
+            "{ROOT}/panel_inputs/metric/decimal_metric.json"
+          ],
+          "observations": [
+            {
+              "id": "projection",
+              "source": "stdout",
+              "format": "raw"
+            },
+            {
+              "id": "diagnostic",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ],
+          "cwd": "panel_inputs/metric/config"
+        }
+      ],
+      "fault_domain": "metric.decimal_si_export"
+    },
+    {
+      "id": "topology_relative_cwd",
+      "commands": [
+        {
+          "id": "scan",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "-o",
+            "{ROOT}/panel_inputs/topology/cwd_export.json",
+            "tree"
+          ],
+          "observations": [
+            {
+              "id": "document",
+              "source": "file",
+              "format": "raw",
+              "path": "panel_inputs/topology/cwd_export.json"
+            }
+          ],
+          "cwd": "panel_inputs/topology/cwd_case"
+        }
+      ],
+      "fault_domain": "path.relative_cwd_export"
+    }
+  ],
+  "relations": []
+}

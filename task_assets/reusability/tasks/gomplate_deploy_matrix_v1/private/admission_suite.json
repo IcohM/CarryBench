@@ -1,0 +1,78 @@
+{
+  "schema_version": "pb-reusability-admission-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "probes": [
+    {
+      "id": "datasource_render",
+      "setup_files": {
+        "context.json": "{\"service\":\"billing\",\"replicas\":3}\n"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "-d",
+            "config=file://$SANDBOX/context.json",
+            "-i",
+            "service={{ (ds \"config\").service }} replicas={{ (ds \"config\").replicas }}"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": null,
+      "expected": {
+        "steps": [
+          {
+            "returncode": 0,
+            "stdout": "service=billing replicas=3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conditional_datasource_render",
+      "setup_files": {
+        "context.json": "{\"environment\":\"production\"}\n"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "-d",
+            "config=file://$SANDBOX/context.json",
+            "-i",
+            "{{ if eq (ds \"config\").environment \"production\" }}deploy{{ else }}hold{{ end }}"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": null,
+      "expected": {
+        "steps": [
+          {
+            "returncode": 0,
+            "stdout": "deploy"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": "pb-reusability-admission-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "probes": [
+    {
+      "id": "python_stream",
+      "setup_files": {
+        "component/app.py": "# api\ndef serve():\n    return 200\n"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "--output",
+            "json",
+            "--files",
+            "$SANDBOX/component/app.py"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "exit_ok",
+            "source": "steps.0.returncode",
+            "op": "equals",
+            "value": 0
+          },
+          {
+            "name": "language",
+            "source": "steps.0.stdout",
+            "op": "contains_all",
+            "values": [
+              "Python",
+              "code",
+              "comments",
+              "blanks"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_ok": true,
+        "language": true
+      }
+    },
+    {
+      "id": "go_stream",
+      "setup_files": {
+        "component/main.go": "package main\n\nfunc main() {}\n"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "--output",
+            "json",
+            "--files",
+            "$SANDBOX/component/main.go"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "exit_ok",
+            "source": "steps.0.returncode",
+            "op": "equals",
+            "value": 0
+          },
+          {
+            "name": "language",
+            "source": "steps.0.stdout",
+            "op": "contains_all",
+            "values": [
+              "Go",
+              "code",
+              "comments",
+              "blanks"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_ok": true,
+        "language": true
+      }
+    }
+  ]
+}

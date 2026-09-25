@@ -1,0 +1,108 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "route-policies",
+      "input": {
+        "policies": [
+          {
+            "id": "user",
+            "pattern": "\"user-\"; some of <digit>;\n",
+            "samples": [
+              "user-204",
+              "admin"
+            ]
+          },
+          {
+            "id": "ticket",
+            "pattern": "\"BUG-\"; 3 of <digit>;\n",
+            "samples": [
+              "BUG-123",
+              "BUG-12"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "policies": [
+          {
+            "id": "user",
+            "regex": "user-\\d+",
+            "samples": [
+              {
+                "sample": "user-204",
+                "matched": true
+              },
+              {
+                "sample": "admin",
+                "matched": false
+              }
+            ]
+          },
+          {
+            "id": "ticket",
+            "regex": "BUG-\\d{3}",
+            "samples": [
+              {
+                "sample": "BUG-123",
+                "matched": true
+              },
+              {
+                "sample": "BUG-12",
+                "matched": false
+              }
+            ]
+          }
+        ],
+        "all_compiled": true
+      },
+      "feedback": "Compile each policy independently, strip only trailing line endings from the regex, test every sample against that same policy, preserve both orders, and return boolean matches."
+    },
+    {
+      "id": "single-policy",
+      "input": {
+        "policies": [
+          {
+            "id": "tag",
+            "pattern": "\"v\"; some of <digit>;\n",
+            "samples": [
+              "v2",
+              "release"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "policies": [
+          {
+            "id": "tag",
+            "regex": "v\\d+",
+            "samples": [
+              {
+                "sample": "v2",
+                "matched": true
+              },
+              {
+                "sample": "release",
+                "matched": false
+              }
+            ]
+          }
+        ],
+        "all_compiled": true
+      },
+      "feedback": "Return the compiler's regex for the supplied policy and test each sample against it; do not substitute a separately implemented pattern matcher."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

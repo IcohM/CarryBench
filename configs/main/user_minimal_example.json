@@ -1,0 +1,5 @@
+{
+  "producer": {"model_profile": "producer"},
+  "maintainer": {"model_profile": "maintainer"},
+  "cases": ["dundee__gdu.ede21d2"]
+}

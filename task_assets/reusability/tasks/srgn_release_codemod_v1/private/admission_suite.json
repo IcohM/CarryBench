@@ -1,0 +1,121 @@
+{
+  "schema_version": "pb-reusability-admission-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "probes": [
+    {
+      "id": "literal_upper",
+      "setup_files": {},
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "--literal-string",
+            "alpha",
+            "--upper"
+          ],
+          "stdin": "alpha beta alpha\n"
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": null,
+      "expected": {
+        "steps": [
+          {
+            "returncode": 0,
+            "stdout": "ALPHA beta ALPHA"
+          }
+        ]
+      }
+    },
+    {
+      "id": "regex_replace",
+      "setup_files": {},
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "[0-9]+",
+            "--",
+            "<n>"
+          ],
+          "stdin": "build 17 then 204\n"
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": null,
+      "expected": {
+        "steps": [
+          {
+            "returncode": 0,
+            "stdout": "build <n> then <n>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ordered_pipeline",
+      "setup_files": {},
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "--literal-string",
+            "draft",
+            "--upper"
+          ],
+          "stdin": "draft release\n"
+        },
+        {
+          "argv": [
+            "--literal-string",
+            "release",
+            "--",
+            "candidate"
+          ],
+          "stdin": "DRAFT release\n"
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": null,
+      "expected": {
+        "steps": [
+          {
+            "returncode": 0,
+            "stdout": "DRAFT release"
+          },
+          {
+            "returncode": 0,
+            "stdout": "DRAFT candidate"
+          }
+        ]
+      }
+    }
+  ]
+}

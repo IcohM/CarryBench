@@ -1,0 +1,10 @@
+{
+  "schema_version": "pb-reusability-package-manifest-v1",
+  "files": {
+    "private/admission_suite.json": "15e0c4d3b71b320fbcf513cda73660883e1ebc8e51c5f18c01fd62f36dc4d25b",
+    "private/authoring_record.json": "ea46e24799f51fa473d886efb859a5c3ccf7ae4cac5e2f046f68988a06ff1258",
+    "private/golden_suite.json": "064d3c21d935ab285a1c51f85b71bdd5fd20ecfadc7c860885c48c9e1c4ce36f",
+    "requirements/requirement.md": "d84f0d35230d4b46aac63303582768ec5d4f7b49b72e7bd87906861e769cb244",
+    "task_contract.json": "b5793b8bd9d6e91e844215df8681ccc3258b2776d5aed27990daf1f713e7237b"
+  }
+}

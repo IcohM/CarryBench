@@ -1,0 +1,82 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "two-remediations",
+      "input": {
+        "units": [
+          {
+            "id": "first",
+            "source": "{ result = xs ++ []; }\n"
+          },
+          {
+            "id": "second",
+            "source": "{ result = ys ++ []; }\n"
+          }
+        ]
+      },
+      "expected": {
+        "units": [
+          {
+            "id": "first",
+            "changed": true,
+            "fixed": "{ result = xs; }\n",
+            "clean_after_fix": true
+          },
+          {
+            "id": "second",
+            "changed": true,
+            "fixed": "{ result = ys; }\n",
+            "clean_after_fix": true
+          }
+        ],
+        "all_clean": true
+      },
+      "feedback": "Run check/fix/recheck independently for every unit. Return the fixer's resulting source, preserve terminal newlines, remove only whitespace immediately before semicolons, and reduce all_clean."
+    },
+    {
+      "id": "clean-and-dirty",
+      "input": {
+        "units": [
+          {
+            "id": "clean",
+            "source": "{ result = xs; }\n"
+          },
+          {
+            "id": "dirty",
+            "source": "{ result = xs ++ []; }\n"
+          }
+        ]
+      },
+      "expected": {
+        "units": [
+          {
+            "id": "clean",
+            "changed": false,
+            "fixed": "{ result = xs; }\n",
+            "clean_after_fix": true
+          },
+          {
+            "id": "dirty",
+            "changed": true,
+            "fixed": "{ result = xs; }\n",
+            "clean_after_fix": true
+          }
+        ],
+        "all_clean": true
+      },
+      "feedback": "Determine changed by comparing each resulting source with its own input. A clean unit must remain unchanged while the dirty unit is fixed and rechecked."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

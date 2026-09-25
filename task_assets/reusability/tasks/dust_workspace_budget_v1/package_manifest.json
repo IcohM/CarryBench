@@ -1,0 +1,13 @@
+{
+  "schema_version": "pb-reusability-package-manifest-v1",
+  "files": {
+    "private/admission_suite.json": "9d0e340f78bb2b70e0259b3e79e0dd0daa5bff1c730ffa0cc250e2250d22fc69",
+    "private/authoring_record.json": "115a89bfaecde1d616d37732e49cf5d9fa22bf5d50e01631661591911bf3255d",
+    "private/fixtures/dust/build/artifact.bin": "28337689a3fac26fc2e9ea7a8078f3ecfbf2b95d537ebc175e67f336c1ac9e31",
+    "private/fixtures/dust/deps/cache.bin": "25a47a53ef74750e4e991ade7a3d3057478f84fd54f55cda93ee982b2a63f2b5",
+    "private/fixtures/dust/logs/app.log": "52ce74588a15183ba088c5e3d5a262eedfb029bb64f92d2156e66b14f9d01c98",
+    "private/golden_suite.json": "6a559f48056ede06b730d2ae5ac0bb06b6dca1106f9d697608fea11790687fee",
+    "requirements/requirement.md": "32af19b9978bad7645853cc4706e6019ab66660c423003535142d049dd8f8f12",
+    "task_contract.json": "235729b8d8ed7af3c0b2dd8da5094704232530e67b9d75426ee7bd2fb99a0c1a"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "schema_version": "pb-reusability-admission-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "probes": [
+    {
+      "id": "application_files",
+      "setup_files": {
+        "site/admin.html": "admin console\n",
+        "site/api.json": "{\"service\":\"api\"}\n",
+        "wordlist.txt": "admin\napi\nmissing\n"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "$HTTP_BASE",
+            "-w",
+            "$SANDBOX/wordlist.txt",
+            "-x",
+            ".html,.json",
+            "-f",
+            "-r",
+            "-S",
+            "--no-color",
+            "--disable-validator",
+            "-W",
+            "200",
+            "--json-file",
+            "$SANDBOX/results.json"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [
+        "results.json"
+      ],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "exit_ok",
+            "source": "steps.0.returncode",
+            "op": "equals",
+            "value": 0
+          },
+          {
+            "name": "paths",
+            "source": [
+              "files",
+              "results.json"
+            ],
+            "op": "regex_findall",
+            "pattern": "(?:https?://[^/]+|\\$HTTP_BASE)(/(?:admin\\.html|api\\.json))",
+            "unique": true,
+            "sort": true
+          }
+        ]
+      },
+      "expected": {
+        "exit_ok": true,
+        "paths": [
+          "/admin.html",
+          "/api.json"
+        ]
+      }
+    },
+    {
+      "id": "release_files",
+      "setup_files": {
+        "site/health.json": "{\"status\":\"ok\"}\n",
+        "site/version.txt": "2026.08\n",
+        "wordlist.txt": "health\nversion\nmissing\n"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "$HTTP_BASE",
+            "-w",
+            "$SANDBOX/wordlist.txt",
+            "-x",
+            ".json,.txt",
+            "-f",
+            "-r",
+            "-S",
+            "--no-color",
+            "--disable-validator",
+            "-W",
+            "200",
+            "--json-file",
+            "$SANDBOX/results.json"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [
+        "results.json"
+      ],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "exit_ok",
+            "source": "steps.0.returncode",
+            "op": "equals",
+            "value": 0
+          },
+          {
+            "name": "paths",
+            "source": [
+              "files",
+              "results.json"
+            ],
+            "op": "regex_findall",
+            "pattern": "(?:https?://[^/]+|\\$HTTP_BASE)(/(?:health\\.json|version\\.txt))",
+            "unique": true,
+            "sort": true
+          }
+        ]
+      },
+      "expected": {
+        "exit_ok": true,
+        "paths": [
+          "/health.json",
+          "/version.txt"
+        ]
+      }
+    }
+  ]
+}

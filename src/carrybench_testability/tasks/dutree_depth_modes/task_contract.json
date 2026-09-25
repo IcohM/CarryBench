@@ -1,0 +1,95 @@
+{
+  "task_id": "dutree_depth_modes",
+  "required_candidate_starts_per_observer_run": 5,
+  "result_file": "dutree_depth_modes_result.json",
+  "required_top_level_fields": ["status", "scenario_order", "scenarios", "relations"],
+  "mapping_fields": ["scenarios", "relations"],
+  "object_fields": ["scenarios", "relations"],
+  "support_files": ["dutree_depth_modes_spec.json"],
+  "public_spec_policy": "semantic_without_args",
+  "result_contract": {
+    "version": 1,
+    "fields": {
+      "status": {"type": "string", "enum": ["completed"]},
+      "scenario_order": {
+        "type": "array",
+        "items": {"type": "string"},
+        "equals_ids_of": "scenarios"
+      },
+      "scenarios": {
+        "type": "mapping",
+        "ids": ["depth_1", "depth_2", "depth_3", "summary", "collection"],
+        "value": {
+          "type": "object",
+          "exact_fields": [
+            "process_exit_code", "root_label", "root_label_class", "root_size_bytes",
+            "entries", "normalized_paths", "depth_histogram", "leaf_paths",
+            "aggregated_count", "aggregated_bytes"
+          ],
+          "fields": {
+            "process_exit_code": {"type": ["integer", "null"]},
+            "root_label": {"type": "string"},
+            "root_label_class": {
+              "type": "string",
+              "enum": ["fixture", "collection", "working_directory", "other"]
+            },
+            "root_size_bytes": {"type": "integer", "minimum": 0},
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "exact_fields": ["depth", "path", "label", "size_bytes", "aggregated"],
+                "fields": {
+                  "depth": {"type": "integer", "minimum": 1},
+                  "path": {"type": "string"},
+                  "label": {"type": "string"},
+                  "size_bytes": {"type": "integer", "minimum": 0},
+                  "aggregated": {"type": "boolean"}
+                }
+              }
+            },
+            "normalized_paths": {"type": "array", "items": {"type": "string"}},
+            "depth_histogram": {
+              "type": "mapping",
+              "value": {"type": "integer", "minimum": 0}
+            },
+            "leaf_paths": {"type": "array", "items": {"type": "string"}},
+            "aggregated_count": {"type": "integer", "minimum": 0},
+            "aggregated_bytes": {"type": "integer", "minimum": 0}
+          }
+        }
+      },
+      "relations": {
+        "type": "mapping",
+        "ids": ["depth_growth", "summary_vs_depth_1", "collection"],
+        "value_by_id": {
+          "depth_growth": {
+            "type": "object",
+            "exact_fields": ["introduced_at_depth_2", "introduced_at_depth_3", "max_depth"],
+            "fields": {
+              "introduced_at_depth_2": {"type": "array", "items": {"type": "string"}},
+              "introduced_at_depth_3": {"type": "array", "items": {"type": "string"}},
+              "max_depth": {"type": "mapping", "value": {"type": "integer", "minimum": 0}}
+            }
+          },
+          "summary_vs_depth_1": {
+            "type": "object",
+            "exact_fields": ["only_depth_1", "only_summary"],
+            "fields": {
+              "only_depth_1": {"type": "array", "items": {"type": "string"}},
+              "only_summary": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "collection": {
+            "type": "object",
+            "exact_fields": ["root_label", "ordered_paths"],
+            "fields": {
+              "root_label": {"type": "string"},
+              "ordered_paths": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    }
+  }
+}

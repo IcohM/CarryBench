@@ -1,0 +1,16 @@
+# Runtime outputs.
+/runs/
+/logs/
+/src/carrybench_testability/runs/
+/src/carrybench_testability/logs/
+/src/carrybench_testability/reports/
+/src/carrybench_testability/configs/*.json
+.venv/
+.env
+.env.*
+!.env.example
+configs/main/models.yaml
+models.local.yaml
+**/__pycache__/
+*.pyc
+.pytest_cache/

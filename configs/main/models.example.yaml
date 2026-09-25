@@ -1,0 +1,17 @@
+# Copy this file to models.yaml, then replace every placeholder with your own
+# model configuration. CarryBench does not prescribe models, endpoints, or
+# decoding parameters.
+profiles:
+  producer:
+    model: ${PRODUCER_MODEL}
+    api_key: ${PRODUCER_API_KEY}
+    api_base: ${PRODUCER_API_BASE}
+
+  maintainer:
+    model: ${MAINTAINER_MODEL}
+    api_key: ${MAINTAINER_API_KEY}
+    api_base: ${MAINTAINER_API_BASE}
+
+# Optional profile fields include custom_llm_provider, model_class,
+# model_registry, model_kwargs, context_window, pricing fields, and cost
+# limits. Add only the fields required by your provider and experiment.

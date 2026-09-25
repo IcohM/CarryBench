@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "variables": {
+    "amount": {
+      "kind": "tag_hex_int",
+      "start": 0,
+      "length": 4,
+      "modulo": 700,
+      "offset": 600
+    }
+  },
+  "operations": [
+    {
+      "op": "replace_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/algebra/cases/union/access.log"
+          }
+        },
+        "content"
+      ],
+      "old": " 111 ",
+      "new": " ${amount} ",
+      "expected_matches": 1
+    },
+    {
+      "op": "replace_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/ingest/cases/directory/logs/a.log"
+          }
+        },
+        "content"
+      ],
+      "old": " 111 ",
+      "new": " ${amount} ",
+      "expected_matches": 1
+    },
+    {
+      "op": "replace_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/axis/cases/referer/access.log"
+          }
+        },
+        "content"
+      ],
+      "old": " 111 ",
+      "new": " ${amount} ",
+      "expected_matches": 1
+    },
+    {
+      "op": "replace_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/algebra/cases/range/access.log"
+          }
+        },
+        "content"
+      ],
+      "old": " 111 ",
+      "new": " ${amount} ",
+      "expected_matches": 1
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/ingest/cases/gzip/access.log.gz"
+          }
+        },
+        "content"
+      ],
+      "value": "H4sIAAAAAAACAzM00DM21TPQM1TQBcJoA1N9x4IifSMDIxMrQ2MrAwMgUtA2AIJYBSV31xAF/fSqzAIFj5CQAH1DPUMlBSOgvLm5uYKSrpKCkmN6al6JEhcAYot9u1QAAAA="
+    },
+    {
+      "op": "replace_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/trend/cases/length3/logs/access.log"
+          }
+        },
+        "content"
+      ],
+      "old": " 111 ",
+      "new": " ${amount} ",
+      "expected_matches": 1
+    },
+    {
+      "op": "set",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/projection/cases/json/access.log.gz"
+          }
+        },
+        "content"
+      ],
+      "value": "H4sIAAAAAAACAzMyMDC0SkmysLIyMlLQBcJoQyN938QifSMDIxMrQ0MrAwMgUtA2AIJYBaWA0BAF/azi/DwFj5CQAH1DPUMlBVOgvLm5uYKSrpKCkmN6al6JEhcA0XrmyVcAAAA="
+    }
+  ]
+}

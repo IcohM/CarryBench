@@ -1,0 +1,119 @@
+{
+  "schema_version": "source-test-bank-v1",
+  "created_at": "2026-07-25T07:36:36.650187+00:00",
+  "task_id": "alexpovel__srgn.89f943b",
+  "question_granularity": "source_test",
+  "candidate_source_tests": 1776,
+  "candidate_invocations": 1829,
+  "replayable_source_tests": 1674,
+  "replayable_invocations": 1725,
+  "selection_policy": {
+    "common_pass": false,
+    "exclude_hidden_path_dependencies": true,
+    "hard_filter": "shape_clean",
+    "oracle_preflight_required": true,
+    "sampling": "none"
+  },
+  "distributions": {
+    "all": {
+      "answer_shape": {
+        "mixed_stdout_diagnostic_text_stderr_tree_text": 81,
+        "mixed_stdout_diagnostic_text_stderr_tree_text+stdout_plain_text": 1,
+        "no_output_exit_only": 48,
+        "stderr_diagnostic_text": 101,
+        "stderr_help_text": 3,
+        "stderr_tree_text": 218,
+        "stdout_help_text": 34,
+        "stdout_json": 2,
+        "stdout_ndjson": 1,
+        "stdout_plain_text": 1083,
+        "stdout_table_text": 17,
+        "stdout_tree_text": 187
+      },
+      "branch": {
+        "2e9e0a85b3b1": 16,
+        "3007289124ea": 884,
+        "4f43e146d462": 4,
+        "4ff2391bad75": 39,
+        "5f48c669398c": 240,
+        "756ef31a4912": 1,
+        "7a39011794d6": 28,
+        "86582e2e370b": 11,
+        "887e92af4ead": 27,
+        "919f9056ebc8": 6,
+        "92b21834419a": 27,
+        "a478c749c070": 158,
+        "bc9e04bf4f1d": 157,
+        "c00b90a86801": 45,
+        "ed6391483754": 120,
+        "fa8b614ae705": 13
+      },
+      "invocation_count": {
+        "1": 1741,
+        "2": 30,
+        "3": 1,
+        "5": 2,
+        "7": 1,
+        "8": 1
+      },
+      "question_type": {
+        "argument_behavior": 1281,
+        "argument_behavior+diagnostic_or_error": 1,
+        "diagnostic_or_error": 403,
+        "empty_success": 48,
+        "fixture_to_output": 9,
+        "help_or_version": 34
+      }
+    },
+    "replayable": {
+      "answer_shape": {
+        "mixed_stdout_diagnostic_text_stderr_tree_text": 81,
+        "mixed_stdout_diagnostic_text_stderr_tree_text+stdout_plain_text": 1,
+        "no_output_exit_only": 34,
+        "stderr_diagnostic_text": 99,
+        "stderr_help_text": 3,
+        "stderr_tree_text": 134,
+        "stdout_help_text": 34,
+        "stdout_json": 2,
+        "stdout_ndjson": 1,
+        "stdout_plain_text": 1082,
+        "stdout_table_text": 16,
+        "stdout_tree_text": 187
+      },
+      "branch": {
+        "2e9e0a85b3b1": 14,
+        "3007289124ea": 815,
+        "4f43e146d462": 4,
+        "4ff2391bad75": 39,
+        "5f48c669398c": 240,
+        "756ef31a4912": 1,
+        "7a39011794d6": 25,
+        "86582e2e370b": 11,
+        "887e92af4ead": 25,
+        "919f9056ebc8": 6,
+        "92b21834419a": 27,
+        "a478c749c070": 158,
+        "bc9e04bf4f1d": 147,
+        "c00b90a86801": 45,
+        "ed6391483754": 104,
+        "fa8b614ae705": 13
+      },
+      "invocation_count": {
+        "1": 1641,
+        "2": 28,
+        "3": 1,
+        "5": 2,
+        "7": 1,
+        "8": 1
+      },
+      "question_type": {
+        "argument_behavior": 1279,
+        "argument_behavior+diagnostic_or_error": 1,
+        "diagnostic_or_error": 317,
+        "empty_success": 34,
+        "fixture_to_output": 9,
+        "help_or_version": 34
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "task_id": "gdu_metric_sort_observer",
+      "instance_id": "dundee__gdu.ede21d2",
+      "task_dir": "gdu_metric_sort_observer",
+      "task_image": "programbench/dundee_1776_gdu.ede21d2:task_cleanroom"
+    },
+    {
+      "task_id": "gdu_json_roundtrip_observer",
+      "instance_id": "dundee__gdu.ede21d2",
+      "task_dir": "gdu_json_roundtrip_observer",
+      "task_image": "programbench/dundee_1776_gdu.ede21d2:task_cleanroom"
+    },
+    {
+      "task_id": "rhit_multifile_ingest_observer",
+      "instance_id": "canop__rhit.ae90bcb",
+      "task_dir": "rhit_multifile_ingest_observer",
+      "task_image": "programbench/canop_1776_rhit.ae90bcb:task_cleanroom"
+    },
+    {
+      "task_id": "rhit_output_projection_observer",
+      "instance_id": "canop__rhit.ae90bcb",
+      "task_dir": "rhit_output_projection_observer",
+      "task_image": "programbench/canop_1776_rhit.ae90bcb:task_cleanroom"
+    },
+    {
+      "task_id": "hostctl_profile_lifecycle_observer",
+      "instance_id": "guumaster__hostctl.d6d9699",
+      "task_dir": "hostctl_profile_lifecycle_observer",
+      "task_image": "programbench/guumaster_1776_hostctl.d6d9699:task_cleanroom"
+    },
+    {
+      "task_id": "statix_config_precedence_observer",
+      "instance_id": "oppiliappan__statix.e9df54c",
+      "task_dir": "statix_config_precedence_observer",
+      "task_image": "programbench/oppiliappan_1776_statix.e9df54c:task_cleanroom"
+    },
+    {
+      "task_id": "statix_ignore_discovery_observer",
+      "instance_id": "oppiliappan__statix.e9df54c",
+      "task_dir": "statix_ignore_discovery_observer",
+      "task_image": "programbench/oppiliappan_1776_statix.e9df54c:task_cleanroom"
+    },
+    {
+      "task_id": "dust_input_sources_observer",
+      "instance_id": "bootandy__dust.62bf1e1",
+      "task_dir": "dust_input_sources_observer",
+      "task_image": "programbench/bootandy_1776_dust.62bf1e1:task_cleanroom"
+    },
+    {
+      "task_id": "dust_metric_modes_observer",
+      "instance_id": "bootandy__dust.62bf1e1",
+      "task_dir": "dust_metric_modes_observer",
+      "task_image": "programbench/bootandy_1776_dust.62bf1e1:task_cleanroom"
+    },
+    {
+      "task_id": "dust_output_surfaces_observer",
+      "instance_id": "bootandy__dust.62bf1e1",
+      "task_dir": "dust_output_surfaces_observer",
+      "task_image": "programbench/bootandy_1776_dust.62bf1e1:task_cleanroom"
+    },
+    {
+      "task_id": "dutree_depth_modes",
+      "instance_id": "nachoparker__dutree.44e877d",
+      "task_dir": "dutree_depth_modes",
+      "task_image": "programbench/nachoparker_1776_dutree.44e877d:task_cleanroom"
+    },
+    {
+      "task_id": "tokei_stream_filter",
+      "instance_id": "xampprocky__tokei.505d648",
+      "task_dir": "tokei_stream_filter",
+      "task_image": "programbench/xampprocky_1776_tokei.505d648:task_cleanroom"
+    }
+  ]
+}

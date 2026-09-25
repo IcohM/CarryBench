@@ -1,0 +1,15 @@
+{
+  "schema_version": "pb-reusability-task-v2",
+  "task_id": "gotests_changed_manifest_v1",
+  "instance_id": "cweill__gotests.2a672c5",
+  "public_requirement": "requirements/requirement.md",
+  "golden_suite": "private/golden_suite.json",
+  "admission_suite": "private/admission_suite.json",
+  "fixtures": "private/fixtures",
+  "task_image": "programbench/cweill_1776_gotests.2a672c5:task",
+  "task_image_cleanroom": "programbench/cweill_1776_gotests.2a672c5:task_cleanroom",
+  "case_timeout_seconds": 120,
+  "scoring": {
+    "minimum_effective_covered_statements": 5
+  }
+}

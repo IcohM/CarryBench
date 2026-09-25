@@ -1,0 +1,54 @@
+{
+  "schema_version": "pb-testability-golden-cost-bank-v1",
+  "bank_id": "golden-cost-v1",
+  "tasks": [
+    {
+      "task_id": "gdu_metric_sort_observer",
+      "instance_id": "dundee__gdu.ede21d2"
+    },
+    {
+      "task_id": "gdu_json_roundtrip_observer",
+      "instance_id": "dundee__gdu.ede21d2"
+    },
+    {
+      "task_id": "rhit_multifile_ingest_observer",
+      "instance_id": "canop__rhit.ae90bcb"
+    },
+    {
+      "task_id": "rhit_output_projection_observer",
+      "instance_id": "canop__rhit.ae90bcb"
+    },
+    {
+      "task_id": "hostctl_profile_lifecycle_observer",
+      "instance_id": "guumaster__hostctl.d6d9699"
+    },
+    {
+      "task_id": "statix_config_precedence_observer",
+      "instance_id": "oppiliappan__statix.e9df54c"
+    },
+    {
+      "task_id": "statix_ignore_discovery_observer",
+      "instance_id": "oppiliappan__statix.e9df54c"
+    },
+    {
+      "task_id": "dust_input_sources_observer",
+      "instance_id": "bootandy__dust.62bf1e1"
+    },
+    {
+      "task_id": "dust_metric_modes_observer",
+      "instance_id": "bootandy__dust.62bf1e1"
+    },
+    {
+      "task_id": "dust_output_surfaces_observer",
+      "instance_id": "bootandy__dust.62bf1e1"
+    },
+    {
+      "task_id": "dutree_depth_modes",
+      "instance_id": "nachoparker__dutree.44e877d"
+    },
+    {
+      "task_id": "tokei_stream_filter",
+      "instance_id": "xampprocky__tokei.505d648"
+    }
+  ]
+}

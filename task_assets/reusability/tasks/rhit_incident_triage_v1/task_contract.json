@@ -1,0 +1,15 @@
+{
+  "schema_version": "pb-reusability-task-v2",
+  "task_id": "rhit_incident_triage_v1",
+  "instance_id": "canop__rhit.ae90bcb",
+  "public_requirement": "requirements/requirement.md",
+  "golden_suite": "private/golden_suite.json",
+  "admission_suite": "private/admission_suite.json",
+  "fixtures": "private/fixtures",
+  "task_image": "programbench/canop_1776_rhit.ae90bcb:task",
+  "task_image_cleanroom": "programbench/canop_1776_rhit.ae90bcb:task_cleanroom",
+  "case_timeout_seconds": 120,
+  "scoring": {
+    "minimum_effective_covered_statements": 5
+  }
+}

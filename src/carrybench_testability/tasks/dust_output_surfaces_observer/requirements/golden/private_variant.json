@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "operations": [
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "filter_invalid_regex"
+          }
+        },
+        "commands",
+        {
+          "match": {
+            "field": "id",
+            "value": "probe"
+          }
+        },
+        "args",
+        3
+      ],
+      "value": "[private-${tag}"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/input/cases/nul_file/tree/a.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/metric/cases/dirs/tree/a/a.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/metric/cases/types/tree/a.rs"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/output/cases/paths/tree/space name.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    },
+    {
+      "op": "append_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/output/cases/skip/tree/a.txt"
+          }
+        },
+        "content"
+      ],
+      "value": "private-${tag}\n"
+    }
+  ]
+}

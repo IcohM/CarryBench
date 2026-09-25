@@ -1,0 +1,120 @@
+{
+  "schema_version": "pb-reusability-admission-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "probes": [
+    {
+      "id": "root_summary",
+      "setup_files": {
+        "tree/src/main.py": "# main\nprint('alpha')\nprint('beta')\n",
+        "tree/src/lib.py": "def add(a, b):\n    return a + b\n",
+        "tree/docs/readme.md": "# Demo\n\nUseful documentation.\n",
+        "tree/cache/blob.bin": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "tree/cache/old.tmp": "temporary-datatemporary-datatemporary-datatemporary-datatemporary-datatemporary-datatemporary-datatemporary-datatemporary-datatemporary-data"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "--non-interactive",
+            "--no-color",
+            "--no-progress",
+            "--no-unicode",
+            "--no-prefix",
+            "--show-apparent-size",
+            "--summarize",
+            "$SANDBOX/tree"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "exit_ok",
+            "source": "steps.0.returncode",
+            "op": "equals",
+            "value": 0
+          },
+          {
+            "name": "root",
+            "source": "steps.0.stdout",
+            "op": "contains_all",
+            "values": [
+              "tree"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_ok": true,
+        "root": true
+      }
+    },
+    {
+      "id": "cache_summary",
+      "setup_files": {
+        "tree/src/main.py": "# main\nprint('alpha')\nprint('beta')\n",
+        "tree/src/lib.py": "def add(a, b):\n    return a + b\n",
+        "tree/docs/readme.md": "# Demo\n\nUseful documentation.\n",
+        "tree/cache/blob.bin": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "tree/cache/old.tmp": "temporary-datatemporary-datatemporary-datatemporary-datatemporary-datatemporary-datatemporary-datatemporary-datatemporary-datatemporary-data"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "--non-interactive",
+            "--no-color",
+            "--no-progress",
+            "--no-unicode",
+            "--no-prefix",
+            "--show-apparent-size",
+            "--summarize",
+            "$SANDBOX/tree/cache"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "exit_ok",
+            "source": "steps.0.returncode",
+            "op": "equals",
+            "value": 0
+          },
+          {
+            "name": "cache",
+            "source": "steps.0.stdout",
+            "op": "contains_all",
+            "values": [
+              "cache"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "exit_ok": true,
+        "cache": true
+      }
+    }
+  ]
+}

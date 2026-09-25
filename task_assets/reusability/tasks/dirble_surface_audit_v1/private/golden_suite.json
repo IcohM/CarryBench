@@ -1,0 +1,62 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "full-surface",
+      "input": {
+        "base_url": "$HTTP_BASE",
+        "scans": [
+          {
+            "wordlist": "$FIXTURES/dirble/app.txt",
+            "extensions": ".html,.json"
+          },
+          {
+            "wordlist": "$FIXTURES/dirble/release.txt",
+            "extensions": ".json,.txt"
+          }
+        ]
+      },
+      "expected": {
+        "endpoints": [
+          "/admin.html",
+          "/api.json",
+          "/health.json",
+          "/version.txt"
+        ],
+        "endpoint_count": 4
+      },
+      "feedback": "The service-surface union is wrong. Run every wordlist/extension scan without recursion, retain only HTTP 200 paths, union duplicates, sort paths, and recompute the count."
+    },
+    {
+      "id": "release-only",
+      "input": {
+        "base_url": "$HTTP_BASE",
+        "scans": [
+          {
+            "wordlist": "$FIXTURES/dirble/release.txt",
+            "extensions": ".json,.txt"
+          }
+        ]
+      },
+      "expected": {
+        "endpoints": [
+          "/health.json",
+          "/version.txt"
+        ],
+        "endpoint_count": 2
+      },
+      "feedback": "Only the supplied scan contributes to this result. Respect its extension list and do not include endpoints discoverable only by another wordlist."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

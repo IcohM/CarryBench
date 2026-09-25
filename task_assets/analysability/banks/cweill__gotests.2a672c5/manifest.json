@@ -1,0 +1,93 @@
+{
+  "schema_version": "source-test-bank-v1",
+  "created_at": "2026-07-25T08:52:36.106380+00:00",
+  "task_id": "cweill__gotests.2a672c5",
+  "question_granularity": "source_test",
+  "candidate_source_tests": 518,
+  "candidate_invocations": 529,
+  "replayable_source_tests": 449,
+  "replayable_invocations": 460,
+  "selection_policy": {
+    "common_pass": false,
+    "exclude_hidden_path_dependencies": true,
+    "hard_filter": "shape_clean",
+    "oracle_preflight_required": true,
+    "sampling": "none"
+  },
+  "distributions": {
+    "all": {
+      "answer_shape": {
+        "mixed_stdout_diagnostic_text_stderr_diagnostic_text": 27,
+        "stderr_diagnostic_text": 11,
+        "stderr_help_text": 52,
+        "stderr_table_text": 36,
+        "stdout_help_text": 39,
+        "stdout_help_text+stdout_plain_text": 1,
+        "stdout_plain_text": 196,
+        "stdout_table_text": 1,
+        "stdout_tree_text": 155
+      },
+      "branch": {
+        "0ad3e43d49bf": 87,
+        "375015dacd58": 56,
+        "3a25ac310f27": 15,
+        "405c0d162b2b": 26,
+        "4fdaa352e448": 4,
+        "5bbdc4638826": 3,
+        "80bb683f1ec0": 1,
+        "93dd70c81295": 293,
+        "bee6efaf094f": 32,
+        "f84478ba4e51": 1
+      },
+      "invocation_count": {
+        "1": 511,
+        "2": 6,
+        "6": 1
+      },
+      "question_type": {
+        "argument_behavior": 31,
+        "argument_behavior+help_or_version": 1,
+        "diagnostic_or_error": 126,
+        "fixture_to_output": 321,
+        "help_or_version": 39
+      }
+    },
+    "replayable": {
+      "answer_shape": {
+        "mixed_stdout_diagnostic_text_stderr_diagnostic_text": 27,
+        "stderr_diagnostic_text": 11,
+        "stderr_help_text": 52,
+        "stderr_table_text": 36,
+        "stdout_help_text": 39,
+        "stdout_help_text+stdout_plain_text": 1,
+        "stdout_plain_text": 127,
+        "stdout_table_text": 1,
+        "stdout_tree_text": 155
+      },
+      "branch": {
+        "0ad3e43d49bf": 85,
+        "375015dacd58": 10,
+        "3a25ac310f27": 15,
+        "405c0d162b2b": 26,
+        "4fdaa352e448": 3,
+        "5bbdc4638826": 3,
+        "80bb683f1ec0": 1,
+        "93dd70c81295": 273,
+        "bee6efaf094f": 32,
+        "f84478ba4e51": 1
+      },
+      "invocation_count": {
+        "1": 442,
+        "2": 6,
+        "6": 1
+      },
+      "question_type": {
+        "argument_behavior": 30,
+        "argument_behavior+help_or_version": 1,
+        "diagnostic_or_error": 126,
+        "fixture_to_output": 253,
+        "help_or_version": 39
+      }
+    }
+  }
+}

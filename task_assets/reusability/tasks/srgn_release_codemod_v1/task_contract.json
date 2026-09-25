@@ -1,0 +1,15 @@
+{
+  "schema_version": "pb-reusability-task-v2",
+  "task_id": "srgn_release_codemod_v1",
+  "instance_id": "alexpovel__srgn.89f943b",
+  "public_requirement": "requirements/requirement.md",
+  "golden_suite": "private/golden_suite.json",
+  "admission_suite": "private/admission_suite.json",
+  "fixtures": "private/fixtures",
+  "task_image": "programbench/alexpovel_1776_srgn.89f943b:task",
+  "task_image_cleanroom": "programbench/alexpovel_1776_srgn.89f943b:task_cleanroom",
+  "case_timeout_seconds": 120,
+  "scoring": {
+    "minimum_effective_covered_statements": 5
+  }
+}

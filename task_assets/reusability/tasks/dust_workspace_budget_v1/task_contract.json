@@ -1,0 +1,15 @@
+{
+  "schema_version": "pb-reusability-task-v2",
+  "task_id": "dust_workspace_budget_v1",
+  "instance_id": "bootandy__dust.62bf1e1",
+  "public_requirement": "requirements/requirement.md",
+  "golden_suite": "private/golden_suite.json",
+  "admission_suite": "private/admission_suite.json",
+  "fixtures": "private/fixtures",
+  "task_image": "programbench/bootandy_1776_dust.62bf1e1:task",
+  "task_image_cleanroom": "programbench/bootandy_1776_dust.62bf1e1:task_cleanroom",
+  "case_timeout_seconds": 120,
+  "scoring": {
+    "minimum_effective_covered_statements": 5
+  }
+}

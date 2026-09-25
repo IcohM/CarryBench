@@ -1,0 +1,35 @@
+{
+  "schema_version": "carrybench-main-v1",
+  "experiment_id": "carrybench_main",
+  "cases": [
+    "alexpovel__srgn.89f943b",
+    "bootandy__dust.62bf1e1",
+    "canop__rhit.ae90bcb",
+    "cweill__gotests.2a672c5",
+    "dundee__gdu.ede21d2",
+    "guumaster__hostctl.d6d9699",
+    "hairyhenderson__gomplate.05eb3aa",
+    "isona__dirble.e2dea9f",
+    "nachoparker__dutree.44e877d",
+    "naggie__dstask.ff57396",
+    "oppiliappan__statix.e9df54c",
+    "xampprocky__tokei.505d648",
+    "yoav-lavi__melody.f4af9b4"
+  ],
+  "maintainer": {"model_profile": "maintainer"},
+  "producer": {
+    "model_profiles": "configs/main/models.yaml",
+    "mode": "baseline",
+    "model_profile": "producer",
+    "task_root": "src/carrybench_stage1/data/tasks",
+    "output_root": "runs/carrybench_main/stage1"
+  },
+  "stage2": {
+    "dimensions": ["analysability", "reusability", "testability", "modularity"],
+    "analysability_seed": 0,
+    "analysability_bank_root": "task_assets/analysability/banks",
+    "reusability_task_root": "task_assets/reusability/tasks",
+    "testability_bank_root": "task_assets/testability/banks",
+    "testability_task_root": "src/carrybench_testability/tasks"
+  }
+}

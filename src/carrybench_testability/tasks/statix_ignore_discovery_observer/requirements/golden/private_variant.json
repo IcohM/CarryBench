@@ -1,0 +1,167 @@
+{
+  "operations": [
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "stdin_config_check"
+          }
+        },
+        "commands",
+        {
+          "match": {
+            "field": "id",
+            "value": "check"
+          }
+        },
+        "stdin"
+      ],
+      "value": "\nlet private_${tag} = ${number}; in { private_${tag} = private_${tag}; }\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "stderr_file"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "rich_file/bool.nix"
+          }
+        },
+        "content"
+      ],
+      "value": "\n{ enabled }: if enabled == true then ${number} else 0 # private_${tag}\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "explicit_ignored_file"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "explicit/project/vendor/vendor.nix"
+          }
+        },
+        "content"
+      ],
+      "value": "\n{ explicit_${tag} }: if explicit_${tag} == true then ${number} else 0\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "explicit_ignored_file"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "explicit/project/statix.toml"
+          }
+        },
+        "content"
+      ],
+      "value": "disabled = []\nignore = [\"*vendor*\", \"*private-${tag}-noise*\"]\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "errfmt_file"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "errfmt_file/parens.nix"
+          }
+        },
+        "content"
+      ],
+      "value": "\nlet private_${tag} = (${number}); in private_${tag}\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "dry_run_file"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "dry_case/single.nix"
+          }
+        },
+        "content"
+      ],
+      "value": "let private_${tag} = (${number}); in private_${tag}\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "non_nix_target"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "nonnix/readme.txt/nested.nix"
+          }
+        },
+        "content"
+      ],
+      "value": "\n{ boundary_${tag} }: if boundary_${tag} == true then ${number} else 0\n"
+    }
+  ],
+  "schema_version": 1,
+  "variables": {
+    "number": {
+      "kind": "tag_hex_int",
+      "length": 4,
+      "modulo": 700,
+      "offset": 100,
+      "start": 0
+    }
+  }
+}

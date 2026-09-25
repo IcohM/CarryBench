@@ -1,0 +1,14 @@
+{
+  "schema_version": "pb-testability-rust-tool-registry-v1",
+  "toolchains": [
+    {
+      "release": "1.92.0",
+      "commit_hash": "ded5c06cf21d2b93bffd5d884aa6e96934ee4234",
+      "host": "x86_64-unknown-linux-gnu",
+      "llvm_version": "21.1.3",
+      "tools_image_id": "sha256:b205ef9a7d71ef7421993632b6262f270faab68ef1b7321867dc23ea3e1a5595",
+      "llvm_profdata_sha256": "46627f3237428b069cf860cac6a276204f8a77f633f95fd2aa413012a981b081",
+      "llvm_cov_sha256": "8b76f755891872bba46b031d745d91bc7c03c2df1dd37f6292c2f2d867728cdd"
+    }
+  ]
+}

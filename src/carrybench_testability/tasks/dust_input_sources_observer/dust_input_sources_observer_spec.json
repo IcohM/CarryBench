@@ -1,0 +1,188 @@
+{
+  "case_id": "bootandy__dust.62bf1e1",
+  "fixture": {
+    "directories": [],
+    "files": [
+      {
+        "content": "cache-cache-cache\n",
+        "path": "panel_inputs/filter/cases/name/tree/cache/blob.bin"
+      },
+      {
+        "content": "keep-name\n",
+        "path": "panel_inputs/filter/cases/name/tree/keep/keep.txt"
+      },
+      {
+        "content": "partial-present\n",
+        "path": "panel_inputs/input/cases/partial/present.txt"
+      },
+      {
+        "content": "count-a\n",
+        "path": "panel_inputs/metric/cases/count/tree/a.txt"
+      },
+      {
+        "content": "count-b\n",
+        "path": "panel_inputs/metric/cases/count/tree/deep/b.txt"
+      },
+      {
+        "content": "reverse-a\n",
+        "path": "panel_inputs/output/cases/reverse/tree/a.txt"
+      },
+      {
+        "content": "reverse-b-long\n",
+        "path": "panel_inputs/output/cases/reverse/tree/deep/b.txt"
+      },
+      {
+        "content": "alpha-include\n",
+        "path": "panel_inputs/filter/cases/include/tree/alpha.txt"
+      },
+      {
+        "content": "beta-include-log\n",
+        "path": "panel_inputs/filter/cases/include/tree/beta.log"
+      },
+      {
+        "content": "single-source-private\n",
+        "path": "panel_inputs/input/cases/single/tree/a.txt"
+      },
+      {
+        "content": "output-error\n",
+        "path": "panel_inputs/output/cases/error/tree/input.txt"
+      }
+    ],
+    "symlinks": []
+  },
+  "normalization": {
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": [],
+    "strip_ansi": true
+  },
+  "observer_schema_version": 1,
+  "relations": [],
+  "scenarios": [
+    {
+      "commands": [
+        {
+          "cwd": "panel_inputs/filter/cases/name",
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "stdout_raw",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "filter_ignored_name"
+    },
+    {
+      "commands": [
+        {
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "jsonl",
+              "id": "stdout_jsonl",
+              "source": "stdout"
+            },
+            {
+              "format": "raw",
+              "id": "stderr_raw",
+              "source": "stderr"
+            }
+          ],
+          "semantic_arg_values": {
+            "missing_path": "{ROOT}/panel_inputs/input/cases/partial/missing.txt"
+          }
+        }
+      ],
+      "id": "input_partial_missing"
+    },
+    {
+      "commands": [
+        {
+          "cwd": "panel_inputs/metric/cases/count",
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "lines",
+              "id": "stdout_lines",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "metric_file_count"
+    },
+    {
+      "commands": [
+        {
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "stdout_raw",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "output_reverse_tree"
+    },
+    {
+      "commands": [
+        {
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "lines",
+              "id": "stdout_lines",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "filter_include_regex"
+    },
+    {
+      "commands": [
+        {
+          "cwd": "panel_inputs/input/cases/single",
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "json",
+              "id": "stdout_json",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "input_explicit_single"
+    },
+    {
+      "commands": [
+        {
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "stderr_raw",
+              "source": "stderr"
+            }
+          ],
+          "semantic_arg_values": {
+            "output_unit": "not-a-unit"
+          }
+        }
+      ],
+      "id": "output_invalid_output_format"
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "observer_schema_version": 1,
+  "case_id": "dundee__gdu.ede21d2",
+  "description": "Gdu observations covering tree topology, visibility, raw metrics, JSON export, and import diagnostics.",
+  "fixture": {
+    "directories": [],
+    "files": [
+      {
+        "path": "panel_inputs/topology/depth_case/tree/root.txt",
+        "content": "depth-root"
+      },
+      {
+        "path": "panel_inputs/topology/depth_case/tree/chain/one/two/deep.txt",
+        "content": "deep-topology-payload"
+      },
+      {
+        "path": "panel_inputs/visibility/all_case/tree/visible.txt",
+        "content": "all-visible-payload"
+      },
+      {
+        "path": "panel_inputs/visibility/all_case/tree/.hidden/secret.txt",
+        "content": "all-hidden-payload"
+      },
+      {
+        "path": "panel_inputs/json/export_case/tree/alpha.txt",
+        "content": "alpha-export-payload"
+      },
+      {
+        "path": "panel_inputs/metric/descending/tree/large.dat",
+        "content": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+      },
+      {
+        "path": "panel_inputs/metric/descending/tree/tiny.dat",
+        "content": "x"
+      },
+      {
+        "path": "panel_inputs/topology/summary_case/tree/summary.bin",
+        "content": "summary-topology-payload-123"
+      },
+      {
+        "path": "panel_inputs/visibility/exclude_case/tree/keep.txt",
+        "content": "exclude-control-payload"
+      },
+      {
+        "path": "panel_inputs/visibility/exclude_case/tree/drop.log",
+        "content": "exclude-log-payload-long"
+      }
+    ],
+    "symlinks": []
+  },
+  "normalization": {
+    "strip_ansi": true,
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": [
+      {
+        "pattern": "\"timestamp\"\\s*:\\s*[0-9]+",
+        "replacement": "\"timestamp\":0"
+      },
+      {
+        "pattern": "\"mtime\"\\s*:\\s*[0-9]+",
+        "replacement": "\"mtime\":0"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "topology_depth_growth",
+      "commands": [
+        {
+          "id": "depth_one",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "--depth",
+            "1",
+            "{ROOT}/panel_inputs/topology/depth_case/tree"
+          ],
+          "observations": [
+            {
+              "id": "listing",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ]
+        },
+        {
+          "id": "depth_four",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "--depth",
+            "4",
+            "{ROOT}/panel_inputs/topology/depth_case/tree"
+          ],
+          "observations": [
+            {
+              "id": "listing",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "topology.depth_growth"
+    },
+    {
+      "id": "visibility_all_entries",
+      "commands": [
+        {
+          "id": "scan",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "--depth",
+            "4",
+            "{ROOT}/panel_inputs/visibility/all_case/tree"
+          ],
+          "observations": [
+            {
+              "id": "listing",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "visibility.baseline_hidden"
+    },
+    {
+      "id": "json_export_tree",
+      "commands": [
+        {
+          "id": "export",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "-o",
+            "{ROOT}/panel_inputs/json/export.json",
+            "{ROOT}/panel_inputs/json/export_case/tree"
+          ],
+          "observations": [
+            {
+              "id": "document",
+              "source": "file",
+              "format": "json",
+              "path": "panel_inputs/json/export.json"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "json.export_tree"
+    },
+    {
+      "id": "metric_descending_raw",
+      "commands": [
+        {
+          "id": "scan",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "--depth",
+            "1",
+            "{ROOT}/panel_inputs/metric/descending/tree"
+          ],
+          "observations": [
+            {
+              "id": "listing",
+              "source": "stdout",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "ordering.descending"
+    },
+    {
+      "id": "topology_shallow_boundary",
+      "commands": [
+        {
+          "id": "scan",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "{ROOT}/panel_inputs/topology/summary_case/tree"
+          ],
+          "observations": [
+            {
+              "id": "listing",
+              "source": "stdout",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "topology.shallow_boundary"
+    },
+    {
+      "id": "visibility_exclude_log",
+      "commands": [
+        {
+          "id": "scan",
+          "args": [
+            "-m",
+            "1",
+            "-n",
+            "-p",
+            "-c",
+            "-a",
+            "--no-prefix",
+            "-E",
+            "log",
+            "--depth",
+            "4",
+            "-o",
+            "{ROOT}/panel_inputs/visibility/exclude_log.json",
+            "{ROOT}/panel_inputs/visibility/exclude_case/tree"
+          ],
+          "observations": [
+            {
+              "id": "document",
+              "source": "file",
+              "format": "json",
+              "path": "panel_inputs/visibility/exclude_log.json"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "filter.exclude_type"
+    }
+  ],
+  "relations": [
+    {
+      "id": "topology_introduced_by_depth",
+      "op": "set_difference",
+      "left": "/scenarios/topology_depth_growth/commands/depth_four/observations/listing/value",
+      "right": "/scenarios/topology_depth_growth/commands/depth_one/observations/listing/value"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "strict-gate",
+      "input": {
+        "snapshots": [
+          {
+            "id": "baseline",
+            "path": "$FIXTURES/dutree/before"
+          },
+          {
+            "id": "current",
+            "path": "$FIXTURES/dutree/after"
+          }
+        ],
+        "allowed_growth_bytes": 5000
+      },
+      "expected": {
+        "baseline_bytes": 28672,
+        "current_bytes": 38912,
+        "delta_bytes": 10240,
+        "regressed": true
+      },
+      "feedback": "Measure both complete snapshots in bytes, compute current minus baseline, and mark a regression only when that delta strictly exceeds the allowed growth."
+    },
+    {
+      "id": "relaxed-gate",
+      "input": {
+        "snapshots": [
+          {
+            "id": "baseline",
+            "path": "$FIXTURES/dutree/before"
+          },
+          {
+            "id": "current",
+            "path": "$FIXTURES/dutree/after"
+          }
+        ],
+        "allowed_growth_bytes": 20000
+      },
+      "expected": {
+        "baseline_bytes": 28672,
+        "current_bytes": 38912,
+        "delta_bytes": 10240,
+        "regressed": false
+      },
+      "feedback": "Reuse the measured baseline/current totals but apply the supplied relaxed threshold; a delta within the allowance is not a regression."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

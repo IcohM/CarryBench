@@ -1,0 +1,95 @@
+{
+  "schema_version": "pb-reusability-admission-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "probes": [
+    {
+      "id": "profile_transaction",
+      "setup_files": {
+        "hosts": "127.0.0.1 localhost\n"
+      },
+      "setup_git_repos": [],
+      "steps": [
+        {
+          "argv": [
+            "add",
+            "domains",
+            "dev",
+            "api.dev.local",
+            "web.dev.local",
+            "--ip",
+            "10.10.0.5",
+            "--host-file",
+            "$SANDBOX/hosts",
+            "--no-color",
+            "--quiet"
+          ]
+        },
+        {
+          "argv": [
+            "add",
+            "domains",
+            "dev",
+            "db.dev.local",
+            "--ip",
+            "10.10.0.6",
+            "--host-file",
+            "$SANDBOX/hosts",
+            "--no-color",
+            "--quiet"
+          ]
+        },
+        {
+          "argv": [
+            "list",
+            "--host-file",
+            "$SANDBOX/hosts",
+            "--no-color",
+            "--out",
+            "json"
+          ]
+        }
+      ],
+      "env": {},
+      "capture_files": [
+        "hosts"
+      ],
+      "observe": [
+        "steps",
+        "files"
+      ],
+      "step_observe": [
+        "returncode",
+        "stdout"
+      ],
+      "projection": {
+        "fields": [
+          {
+            "name": "steps_ok",
+            "source": "steps",
+            "op": "regex_findall",
+            "pattern": "'returncode': 0",
+            "sort": true
+          },
+          {
+            "name": "deployed_profile",
+            "source": "files.hosts",
+            "op": "contains_all",
+            "values": [
+              "profile.on dev",
+              "api.dev.local",
+              "db.dev.local"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "steps_ok": [
+          "'returncode': 0",
+          "'returncode': 0",
+          "'returncode': 0"
+        ],
+        "deployed_profile": true
+      }
+    }
+  ]
+}

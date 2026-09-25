@@ -1,0 +1,236 @@
+{
+  "observer_schema_version": 1,
+  "case_id": "bootandy__dust.62bf1e1",
+  "description": "Observe Dust filtering, input, accounting, rendering, and boundary behavior.",
+  "fixture": {
+    "directories": [],
+    "files": [
+      {
+        "path": "panel_inputs/filter/cases/name/tree/cache/blob.bin",
+        "content": "cache-cache-cache\n"
+      },
+      {
+        "path": "panel_inputs/filter/cases/name/tree/keep/keep.txt",
+        "content": "keep-name\n"
+      },
+      {
+        "path": "panel_inputs/input/cases/partial/present.txt",
+        "content": "partial-present\n"
+      },
+      {
+        "path": "panel_inputs/metric/cases/count/tree/a.txt",
+        "content": "count-a\n"
+      },
+      {
+        "path": "panel_inputs/metric/cases/count/tree/deep/b.txt",
+        "content": "count-b\n"
+      },
+      {
+        "path": "panel_inputs/output/cases/reverse/tree/a.txt",
+        "content": "reverse-a\n"
+      },
+      {
+        "path": "panel_inputs/output/cases/reverse/tree/deep/b.txt",
+        "content": "reverse-b-long\n"
+      },
+      {
+        "path": "panel_inputs/filter/cases/include/tree/alpha.txt",
+        "content": "alpha-include\n"
+      },
+      {
+        "path": "panel_inputs/filter/cases/include/tree/beta.log",
+        "content": "beta-include-log\n"
+      },
+      {
+        "path": "panel_inputs/input/cases/single/tree/a.txt",
+        "content": "single-source-private\n"
+      },
+      {
+        "path": "panel_inputs/output/cases/error/tree/input.txt",
+        "content": "output-error\n"
+      }
+    ],
+    "symlinks": []
+  },
+  "normalization": {
+    "strip_ansi": true,
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": []
+  },
+  "scenarios": [
+    {
+      "id": "filter_ignored_name",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-b",
+            "-s",
+            "-X",
+            "cache",
+            "tree"
+          ],
+          "observations": [
+            {
+              "id": "stdout_raw",
+              "source": "stdout",
+              "format": "raw"
+            }
+          ],
+          "cwd": "panel_inputs/filter/cases/name"
+        }
+      ],
+      "fault_domain": "filter.name_exclusion"
+    },
+    {
+      "id": "input_partial_missing",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-s",
+            "-j",
+            "--print-errors",
+            "{ROOT}/panel_inputs/input/cases/partial/present.txt",
+            "{ROOT}/panel_inputs/input/cases/partial/missing.txt"
+          ],
+          "observations": [
+            {
+              "id": "stdout_jsonl",
+              "source": "stdout",
+              "format": "jsonl"
+            },
+            {
+              "id": "stderr_raw",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "diagnostic.partial_missing_path"
+    },
+    {
+      "id": "metric_file_count",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-b",
+            "-f",
+            "-d",
+            "3",
+            "tree"
+          ],
+          "observations": [
+            {
+              "id": "stdout_lines",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ],
+          "cwd": "panel_inputs/metric/cases/count"
+        }
+      ],
+      "fault_domain": "metric.file_count"
+    },
+    {
+      "id": "output_reverse_tree",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-b",
+            "-s",
+            "-r",
+            "{ROOT}/panel_inputs/output/cases/reverse/tree"
+          ],
+          "observations": [
+            {
+              "id": "stdout_raw",
+              "source": "stdout",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "ordering.reverse"
+    },
+    {
+      "id": "filter_include_regex",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-b",
+            "-s",
+            "-e",
+            "\\.txt$",
+            "{ROOT}/panel_inputs/filter/cases/include/tree"
+          ],
+          "observations": [
+            {
+              "id": "stdout_lines",
+              "source": "stdout",
+              "format": "lines"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "filter.regex_include"
+    },
+    {
+      "id": "input_explicit_single",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-s",
+            "-j",
+            "-d",
+            "2",
+            "tree"
+          ],
+          "observations": [
+            {
+              "id": "stdout_json",
+              "source": "stdout",
+              "format": "json"
+            }
+          ],
+          "cwd": "panel_inputs/input/cases/single"
+        }
+      ],
+      "fault_domain": "input.single_path"
+    },
+    {
+      "id": "output_invalid_output_format",
+      "commands": [
+        {
+          "id": "probe",
+          "args": [
+            "-c",
+            "-o",
+            "not-a-unit",
+            "{ROOT}/panel_inputs/output/cases/error/tree"
+          ],
+          "observations": [
+            {
+              "id": "stderr_raw",
+              "source": "stderr",
+              "format": "raw"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "diagnostic.invalid_output_unit"
+    }
+  ],
+  "relations": []
+}

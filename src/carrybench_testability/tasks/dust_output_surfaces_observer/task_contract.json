@@ -1,0 +1,32 @@
+{
+  "design_quality_policy": "independent_pressure_v2",
+  "mapping_fields": [
+    "scenarios",
+    "relations"
+  ],
+  "object_fields": [
+    "scenarios",
+    "relations"
+  ],
+  "public_spec_policy": "semantic_without_args",
+  "required_candidate_starts_per_observer_run": 6,
+  "required_top_level_fields": [
+    "status",
+    "scenario_order",
+    "scenarios",
+    "relations"
+  ],
+  "result_file": "dust_output_surfaces_observer_result.json",
+  "support_files": [
+    "dust_output_surfaces_observer_spec.json"
+  ],
+  "task_id": "dust_output_surfaces_observer",
+  "semantic_arg_bindings": {
+    "filter_invalid_regex/probe": [
+      {
+        "name": "regex",
+        "index": 3
+      }
+    ]
+  }
+}

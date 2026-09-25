@@ -1,0 +1,70 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "activate-second",
+      "input": {
+        "tasks": [
+          {
+            "summary": "Prepare release",
+            "tag": "release",
+            "project": "platform"
+          },
+          {
+            "summary": "Verify migration",
+            "tag": "ops",
+            "project": "platform"
+          }
+        ],
+        "activate_id": 2
+      },
+      "expected": {
+        "open_summaries": [
+          "Prepare release",
+          "Verify migration"
+        ],
+        "active_summary": "Verify migration",
+        "active_project": "platform"
+      },
+      "feedback": "All operations must share one ephemeral Git-backed repository. Add tasks in order, inspect the open queue before activation, activate the requested one-based id, then inspect active state."
+    },
+    {
+      "id": "activate-first",
+      "input": {
+        "tasks": [
+          {
+            "summary": "Draft notes",
+            "tag": "docs",
+            "project": "launch"
+          },
+          {
+            "summary": "Publish image",
+            "tag": "release",
+            "project": "launch"
+          }
+        ],
+        "activate_id": 1
+      },
+      "expected": {
+        "open_summaries": [
+          "Draft notes",
+          "Publish image"
+        ],
+        "active_summary": "Draft notes",
+        "active_project": "launch"
+      },
+      "feedback": "Activation uses a one-based task id in the request-local repository. Return the sorted pre-activation open summaries and the activated task's summary and project without leaked state."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

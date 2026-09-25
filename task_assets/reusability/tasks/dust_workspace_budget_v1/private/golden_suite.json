@@ -1,0 +1,83 @@
+{
+  "schema_version": "pb-reusability-golden-suite-v2",
+  "derivation": "official-reference-observer-at-task-authoring-time",
+  "cases": [
+    {
+      "id": "runner-over-budget",
+      "input": {
+        "candidates": [
+          {
+            "id": "deps",
+            "path": "$FIXTURES/dust/deps"
+          },
+          {
+            "id": "build",
+            "path": "$FIXTURES/dust/build"
+          },
+          {
+            "id": "logs",
+            "path": "$FIXTURES/dust/logs"
+          }
+        ],
+        "budget_bytes": 70000,
+        "protected": [
+          "deps"
+        ]
+      },
+      "expected": {
+        "ranked_candidates": [
+          "build",
+          "deps",
+          "logs"
+        ],
+        "over_budget": true,
+        "remove": [
+          "build"
+        ],
+        "budget_met_after_plan": true
+      },
+      "feedback": "The workspace ranking or cleanup policy is wrong. Measure every candidate with apparent-size semantics, rank descending with the id tie-break, skip protected ids, and stop once the remaining total meets the budget."
+    },
+    {
+      "id": "logs-removable",
+      "input": {
+        "candidates": [
+          {
+            "id": "deps",
+            "path": "$FIXTURES/dust/deps"
+          },
+          {
+            "id": "logs",
+            "path": "$FIXTURES/dust/logs"
+          }
+        ],
+        "budget_bytes": 45000,
+        "protected": [
+          "deps"
+        ]
+      },
+      "expected": {
+        "ranked_candidates": [
+          "deps",
+          "logs"
+        ],
+        "over_budget": true,
+        "remove": [
+          "logs"
+        ],
+        "budget_met_after_plan": true
+      },
+      "feedback": "The largest protected candidate must remain. Continue down the measured ranking, select the next eligible candidate, and recompute whether the plan meets the budget."
+    },
+    {
+      "id": "invalid-json",
+      "invalid_raw": "{",
+      "feedback": "Malformed JSON must be rejected with a non-zero exit status and must not produce a success response."
+    },
+    {
+      "id": "invalid-schema",
+      "invalid_raw": "{}",
+      "feedback": "A parsed JSON object that omits required fields or violates the published schema must be rejected with a non-zero exit status."
+    }
+  ]
+}

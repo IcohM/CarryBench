@@ -1,0 +1,176 @@
+{
+  "case_id": "canop__rhit.ae90bcb",
+  "fixture": {
+    "directories": [],
+    "files": [
+      {
+        "content": "10.11.0.1 - - [01/Feb/2024:09:00:00 +0000] \"GET /union-3 HTTP/1.1\" 304 111 \"-\" \"Agent\"\n10.11.0.2 - - [01/Feb/2024:09:10:00 +0000] \"GET /union-5 HTTP/1.1\" 502 20 \"-\" \"Agent\"\n10.11.0.3 - - [01/Feb/2024:09:20:00 +0000] \"GET /union-2 HTTP/1.1\" 200 21 \"-\" \"Agent\"\n",
+        "path": "panel_inputs/algebra/cases/union/access.log"
+      },
+      {
+        "content": "10.33.0.1 - - [03/Apr/2024:11:00:00 +0000] \"GET /dir-a HTTP/1.1\" 200 111 \"-\" \"Agent\"\n",
+        "path": "panel_inputs/ingest/cases/directory/logs/a.log"
+      },
+      {
+        "content": "10.33.0.2 - - [03/Apr/2024:11:10:00 +0000] \"GET /dir-b HTTP/1.1\" 200 42 \"-\" \"Agent\"\n",
+        "path": "panel_inputs/ingest/cases/directory/logs/b.log"
+      },
+      {
+        "content": "10.6.0.1 - - [12/Jan/2024:12:00:00 +0000] \"GET /ref HTTP/1.1\" 200 111 \"https://ref.example/api\" \"Agent\"\n10.6.0.2 - - [12/Jan/2024:12:10:00 +0000] \"GET /none HTTP/1.1\" 200 16 \"-\" \"Agent\"\n",
+        "path": "panel_inputs/axis/cases/referer/access.log"
+      },
+      {
+        "content": "10.13.0.1 - - [03/Feb/2024:11:00:00 +0000] \"GET /range-hit HTTP/1.1\" 418 111 \"-\" \"Agent\"\n10.13.0.2 - - [03/Feb/2024:11:10:00 +0000] \"GET /range-out HTTP/1.1\" 500 23 \"-\" \"Agent\"\n",
+        "path": "panel_inputs/algebra/cases/range/access.log"
+      },
+      {
+        "content": "H4sIAAAAAAACAzM00DM21TPQM1TQBcJoA1N9x4IifSMDIxMrQ2MrAwMgUtA2AIJYBSV31xAF/fSqzAIFj5CQAH1DPUMlBSOgvKGhoYKSrpKCkmN6al6JEhcAwn3UMlQAAAA=",
+        "encoding": "base64",
+        "path": "panel_inputs/ingest/cases/gzip/access.log.gz"
+      },
+      {
+        "content": "10.44.0.1 - - [04/May/2024:12:00:00 +0000] \"GET /l3 HTTP/1.1\" 200 111 \"-\" \"Agent\"\n10.44.0.2 - - [04/May/2024:12:10:00 +0000] \"POST /l3b HTTP/1.1\" 500 54 \"-\" \"Agent\"\n",
+        "path": "panel_inputs/trend/cases/length3/logs/access.log"
+      },
+      {
+        "content": "H4sIAAAAAAACAzMyMDC0SkmysLIyMlLQBcJoQyN938QifSMDIxMrQ0MrAwMgUtA2AIJYBaWA0BAF/azi/DwFj5CQAH1DPUMlBVOgvKGhoYKSrpKCkmN6al6JEhcAcYxPQFcAAAA=",
+        "encoding": "base64",
+        "path": "panel_inputs/projection/cases/json/access.log.gz"
+      }
+    ],
+    "symlinks": []
+  },
+  "normalization": {
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": [],
+    "strip_ansi": true
+  },
+  "observer_schema_version": 1,
+  "relations": [],
+  "scenarios": [
+    {
+      "commands": [
+        {
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "lines",
+              "id": "stdout_lines",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "algebra_status_union"
+    },
+    {
+      "commands": [
+        {
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "lines",
+              "id": "stdout_lines",
+              "source": "stdout"
+            },
+            {
+              "format": "raw",
+              "id": "stderr_raw",
+              "source": "stderr"
+            }
+          ]
+        }
+      ],
+      "id": "ingest_directory"
+    },
+    {
+      "commands": [
+        {
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "stdout_raw",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "axis_referer"
+    },
+    {
+      "commands": [
+        {
+          "cwd": "panel_inputs/algebra/cases/range",
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "csv",
+              "header": true,
+              "id": "stdout_csv",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "algebra_status_range"
+    },
+    {
+      "commands": [
+        {
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "json",
+              "id": "stdout_json",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "ingest_gzip"
+    },
+    {
+      "commands": [
+        {
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "stdout_raw",
+              "source": "stdout"
+            },
+            {
+              "format": "raw",
+              "id": "stderr_raw",
+              "source": "stderr"
+            }
+          ]
+        }
+      ],
+      "id": "trend_length_three"
+    },
+    {
+      "commands": [
+        {
+          "id": "probe",
+          "invocation_policy": "derive_args_from_requirement_and_source",
+          "observations": [
+            {
+              "format": "json",
+              "id": "stdout_json",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "id": "projection_json"
+    }
+  ]
+}

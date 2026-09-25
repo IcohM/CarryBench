@@ -1,0 +1,143 @@
+{
+  "operations": [
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "explicit_file_check"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "explicit/source.nix"
+          }
+        },
+        "content"
+      ],
+      "value": "let private_${tag} = ${number}; in { private_${tag} = private_${tag}; }\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "stdin_stderr"
+          }
+        },
+        "commands",
+        {
+          "match": {
+            "field": "id",
+            "value": "check"
+          }
+        },
+        "stdin"
+      ],
+      "value": "\nlet private_${tag} = ${number}; in { private_${tag} = private_${tag}; }\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "configured_walk"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "configured/project/root.nix"
+          }
+        },
+        "content"
+      ],
+      "value": "\n{ configured_${tag} }: if configured_${tag} == true then ${number} else 0\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "fix_stdin"
+          }
+        },
+        "commands",
+        {
+          "match": {
+            "field": "id",
+            "value": "fix"
+          }
+        },
+        "stdin"
+      ],
+      "value": "{ enabled }: if enabled == true then (${number}) else 0 # private_${tag}\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "clean_file"
+          }
+        },
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "clean/clean.nix"
+          }
+        },
+        "content"
+      ],
+      "value": "{ enabled }: if enabled == true then ${number} else 0 # private_${tag}\n"
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "dry_run_stdin"
+          }
+        },
+        "commands",
+        {
+          "match": {
+            "field": "id",
+            "value": "fix"
+          }
+        },
+        "stdin"
+      ],
+      "value": "{ enabled }: if enabled == true then ${number} else 0 # private_${tag}\n"
+    }
+  ],
+  "schema_version": 1,
+  "variables": {
+    "number": {
+      "kind": "tag_hex_int",
+      "length": 4,
+      "modulo": 700,
+      "offset": 100,
+      "start": 0
+    }
+  }
+}

@@ -1,0 +1,362 @@
+{
+  "case_id": "oppiliappan__statix.e9df54c",
+  "description": "Statix compatibility observer A covers the declared behavior set below.",
+  "fixture": {
+    "directories": [],
+    "files": [],
+    "symlinks": []
+  },
+  "normalization": {
+    "fixture_path_replacement": "<FIXTURE>",
+    "regex": [],
+    "strip_ansi": true
+  },
+  "observer_schema_version": 1,
+  "relations": [],
+  "scenarios": [
+    {
+      "commands": [
+        {
+          "args": [
+            "check",
+            "{ROOT}/explicit/source.nix",
+            "-c",
+            "{ROOT}/explicit/config.toml",
+            "-o",
+            "errfmt"
+          ],
+          "id": "check",
+          "observations": [
+            {
+              "format": "lines",
+              "id": "reports",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "config_explicit_file_resolution",
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "disabled = [\"useless_parens\"]\nignore = []\n",
+            "path": "directory/config/statix.toml"
+          },
+          {
+            "content": "{ enabled }: if enabled == true then 1 else 0\n",
+            "path": "directory/source.nix"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\", \"useless_parens\"]\nignore = []\n",
+            "path": "disabled/config.toml"
+          },
+          {
+            "content": "{ enabled }: let a = (9); in if enabled == true then a else 0\n",
+            "path": "disabled/source.nix"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\"]\nignore = []\n",
+            "path": "dry/config.toml"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\"]\nignore = []\n",
+            "path": "explicit/config.toml"
+          },
+          {
+            "content": "let explicit = 1; in { explicit = explicit; }\n",
+            "path": "explicit/source.nix"
+          },
+          {
+            "content": "{ enabled }: let a = (7); in if enabled == true then a else 0\n",
+            "path": "project/source.nix"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\"]\nignore = []\n",
+            "path": "project/statix.toml"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\"]\nignore = []\n",
+            "path": "stdin_config/config.toml"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "explicit_file_check"
+    },
+    {
+      "commands": [
+        {
+          "args": [
+            "check",
+            "--stdin",
+            "-c",
+            "{ROOT}/empty.toml"
+          ],
+          "id": "check",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "reports",
+              "source": "stdout"
+            },
+            {
+              "format": "raw",
+              "id": "diagnostic",
+              "source": "stderr"
+            }
+          ],
+          "stdin": "let a = 3; in { a = a; }\n"
+        }
+      ],
+      "fault_domain": "check_stdin_ingestion",
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "{ enabled }: if enabled then 1 else 0\n",
+            "path": "clean/clean.nix"
+          },
+          {
+            "content": "let a = 2; in { a = a; }\n",
+            "path": "configured/inherit.nix"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\"]\nignore = []\n",
+            "path": "configured/statix.toml"
+          },
+          {
+            "content": "disabled = []\nignore = []\n",
+            "path": "empty.toml"
+          },
+          {
+            "content": "let message = (\"hello\"); in message\n",
+            "path": "errfmt_file/parens.nix"
+          },
+          {
+            "content": "{ enabled }: if enabled == true then 1 else 0\n",
+            "path": "rich_file/bool.nix"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "stdin_stderr"
+    },
+    {
+      "commands": [
+        {
+          "args": [
+            "check",
+            "{ROOT}/configured/project",
+            "-c",
+            "{ROOT}/configured/project",
+            "-o",
+            "errfmt"
+          ],
+          "id": "check",
+          "observations": [
+            {
+              "format": "lines",
+              "id": "reports",
+              "source": "stdout"
+            }
+          ]
+        }
+      ],
+      "fault_domain": "config_ignore_discovery",
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "{ child }: if child == true then 6 else 0\n",
+            "path": "cli/project/nested/child.nix"
+          },
+          {
+            "content": "{ root }: if root == true then 5 else 0\n",
+            "path": "cli/project/root.nix"
+          },
+          {
+            "content": "{ root }: if root == true then 1 else 0\n",
+            "path": "configured/project/root.nix"
+          },
+          {
+            "content": "disabled = []\nignore = [\"*vendor*\"]\n",
+            "path": "configured/project/statix.toml"
+          },
+          {
+            "content": "{ vendor }: if vendor == true then 2 else 0\n",
+            "path": "configured/project/vendor/vendor.nix"
+          },
+          {
+            "content": "disabled = []\nignore = []\n",
+            "path": "empty.toml"
+          },
+          {
+            "content": "disabled = []\nignore = [\"*vendor*\"]\n",
+            "path": "explicit/project/statix.toml"
+          },
+          {
+            "content": "{ direct }: if direct == true then 9 else 0\n",
+            "path": "explicit/project/vendor/vendor.nix"
+          },
+          {
+            "content": "{ boundary }: if boundary == true then 10 else 0\n",
+            "path": "nonnix/readme.txt/nested.nix"
+          },
+          {
+            "content": "{ root }: if root == true then 3 else 0\n",
+            "path": "unconfigured/project/root.nix"
+          },
+          {
+            "content": "{ vendor }: if vendor == true then 4 else 0\n",
+            "path": "unconfigured/project/vendor/vendor.nix"
+          },
+          {
+            "content": "{ root }: if root == true then 7 else 0\n",
+            "path": "unrestricted/project/root.nix"
+          },
+          {
+            "content": "disabled = []\nignore = [\"*vendor*\"]\n",
+            "path": "unrestricted/project/statix.toml"
+          },
+          {
+            "content": "{ vendor }: if vendor == true then 8 else 0\n",
+            "path": "unrestricted/project/vendor/vendor.nix"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "configured_walk"
+    },
+    {
+      "commands": [
+        {
+          "args": [
+            "fix",
+            "--stdin",
+            "-c",
+            "{ROOT}/empty.toml"
+          ],
+          "id": "fix",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "fixed",
+              "source": "stdout"
+            }
+          ],
+          "stdin": "{ enabled }: if enabled == true then (2) else 0\n"
+        }
+      ],
+      "fault_domain": "fix_stdin_rewrite",
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "let value = (42); in value\n",
+            "path": "dry_case/single.nix"
+          },
+          {
+            "content": "disabled = []\nignore = []\n",
+            "path": "empty.toml"
+          },
+          {
+            "content": "{ enabled }: let a = (1); in if enabled == true then a else 0\n",
+            "path": "fix_case/fixable.nix"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "fix_stdin"
+    },
+    {
+      "commands": [
+        {
+          "args": [
+            "check",
+            "clean.nix",
+            "-c",
+            "../empty.toml"
+          ],
+          "cwd": "clean",
+          "id": "check",
+          "observations": []
+        }
+      ],
+      "fault_domain": "clean_check_exit_semantics",
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "{ enabled }: if enabled then 1 else 0\n",
+            "path": "clean/clean.nix"
+          },
+          {
+            "content": "let a = 2; in { a = a; }\n",
+            "path": "configured/inherit.nix"
+          },
+          {
+            "content": "disabled = [\"bool_comparison\"]\nignore = []\n",
+            "path": "configured/statix.toml"
+          },
+          {
+            "content": "disabled = []\nignore = []\n",
+            "path": "empty.toml"
+          },
+          {
+            "content": "let message = (\"hello\"); in message\n",
+            "path": "errfmt_file/parens.nix"
+          },
+          {
+            "content": "{ enabled }: if enabled == true then 1 else 0\n",
+            "path": "rich_file/bool.nix"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "clean_file"
+    },
+    {
+      "commands": [
+        {
+          "args": [
+            "fix",
+            "-s",
+            "-d",
+            "-c",
+            "{ROOT}/empty.toml"
+          ],
+          "id": "fix",
+          "observations": [
+            {
+              "format": "raw",
+              "id": "diff",
+              "source": "stdout"
+            }
+          ],
+          "stdin": "{ enabled }: if enabled == true then 42 else 0\n"
+        }
+      ],
+      "fault_domain": "fix_stdin_dry_run",
+      "fixture": {
+        "directories": [],
+        "files": [
+          {
+            "content": "let value = (42); in value\n",
+            "path": "dry_case/single.nix"
+          },
+          {
+            "content": "disabled = []\nignore = []\n",
+            "path": "empty.toml"
+          },
+          {
+            "content": "{ enabled }: let a = (1); in if enabled == true then a else 0\n",
+            "path": "fix_case/fixable.nix"
+          }
+        ],
+        "symlinks": []
+      },
+      "id": "dry_run_stdin"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Direct runtime dependencies pinned to versions present in the integration
+# environment. Transitive dependencies are resolved by pip.
+typer==0.20.0
+jinja2==3.1.6
+pydantic==2.13.2
+junitparser==5.0.0
+PyYAML==6.0.3
+tqdm==4.67.3
+rich==14.2.0
+huggingface-hub==1.16.1
+mini-swe-agent==2.3.0
+httpx==0.28.1
+python-dotenv==1.2.1
+litellm==1.86.0
+openai==2.38.0
+regex==2026.5.9

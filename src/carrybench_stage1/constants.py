@@ -1,0 +1,37 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+import os
+from pathlib import Path
+
+DOCKER_EXECUTABLE = os.environ.get("PROGRAMBENCH_DOCKER_EXECUTABLE", "docker")
+DOCKER_CPUS = int(os.environ.get("PROGRAMBENCH_DOCKER_CPUS", "10"))
+DOCKER_MEMORY = os.environ.get("PROGRAMBENCH_DOCKER_MEMORY", "")
+DOCKER_RUN_ARGS: list[str] = []
+# Timeouts (seconds) for blocking docker subcommands. Pulls + container start
+# can be slow under parallelism, so defaults are generous.
+DOCKER_RUN_TIMEOUT = int(os.environ.get("PROGRAMBENCH_DOCKER_RUN_TIMEOUT", "300"))
+DOCKER_CP_TIMEOUT = int(os.environ.get("PROGRAMBENCH_DOCKER_CP_TIMEOUT", "300"))
+TEST_BRANCH_TIMEOUT = int(os.environ.get("PROGRAMBENCH_TEST_BRANCH_TIMEOUT", "3600"))
+
+PACKAGE_ROOT = Path(__file__).resolve().parent
+TASKS_DIR = PACKAGE_ROOT / "data" / "tasks"
+
+DOCKER_ORG = os.environ.get("PROGRAMBENCH_DOCKER_ORG", "programbench")
+
+TASK_YAML = "task.yaml"
+TESTS_JSON = "tests.json"
+WORKSPACE_DIR = "/workspace"
+
+HF_REPO_ID = os.environ.get("PROGRAMBENCH_HF_REPO", "programbench/ProgramBench-Tests")
+HF_REVISION = os.environ.get(
+    "PROGRAMBENCH_HF_REVISION",
+    "de0ddfb637590c7ecb54fa0b5301f6dc7dfbcee5",
+)
+
+
+def image_name_from_instance_id(instance_id: str) -> str:
+    return f"{DOCKER_ORG}/{instance_id.replace('__', '_1776_')}"

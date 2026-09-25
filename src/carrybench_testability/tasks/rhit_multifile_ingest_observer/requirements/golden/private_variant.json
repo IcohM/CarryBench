@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "variables": {
+    "amount": {
+      "kind": "tag_hex_int",
+      "start": 0,
+      "length": 4,
+      "modulo": 700,
+      "offset": 600
+    }
+  },
+  "operations": [
+    {
+      "op": "replace_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/algebra/cases/disjunction/access.log"
+          }
+        },
+        "content"
+      ],
+      "old": " 111 ",
+      "new": " ${amount} ",
+      "expected_matches": 1
+    },
+    {
+      "op": "replace_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/trend/cases/hits/access.log"
+          }
+        },
+        "content"
+      ],
+      "old": " 111 ",
+      "new": " ${amount} ",
+      "expected_matches": 1
+    },
+    {
+      "op": "replace_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/axis/cases/method/logs/access.log"
+          }
+        },
+        "content"
+      ],
+      "old": " 111 ",
+      "new": " ${amount} ",
+      "expected_matches": 1
+    },
+    {
+      "op": "replace_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/algebra/cases/combined/access.log"
+          }
+        },
+        "content"
+      ],
+      "old": " 111 ",
+      "new": " ${amount} ",
+      "expected_matches": 1
+    },
+    {
+      "op": "set",
+      "path": [
+        "scenarios",
+        {
+          "match": {
+            "field": "id",
+            "value": "ingest_missing_path"
+          }
+        },
+        "commands",
+        {
+          "match": {
+            "field": "id",
+            "value": "probe"
+          }
+        },
+        "args",
+        6
+      ],
+      "value": "{ROOT}/panel_inputs/ingest/cases/missing/private-${tag}.log"
+    },
+    {
+      "op": "replace_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/trend/cases/changes/access.log"
+          }
+        },
+        "content"
+      ],
+      "old": " 111 ",
+      "new": " ${amount} ",
+      "expected_matches": 1
+    },
+    {
+      "op": "replace_text",
+      "path": [
+        "fixture",
+        "files",
+        {
+          "match": {
+            "field": "path",
+            "value": "panel_inputs/projection/cases/default/logs/access.log"
+          }
+        },
+        "content"
+      ],
+      "old": " 111 ",
+      "new": " ${amount} ",
+      "expected_matches": 1
+    }
+  ]
+}

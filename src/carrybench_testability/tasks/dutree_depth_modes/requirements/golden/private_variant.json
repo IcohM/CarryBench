@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "operations": [
+    {
+      "op": "set",
+      "path": ["fixture", "files", "a/a.txt"],
+      "value": "alpha-${tag}\n"
+    },
+    {
+      "op": "set",
+      "path": ["fixture", "files", "x/x.txt"],
+      "value": "outside-${tag}-payload\n"
+    },
+    {
+      "op": "set",
+      "path": ["fixture", "files", "top.txt"],
+      "value": "top-level-private-${tag}-payload\n"
+    },
+    {
+      "op": "add_entry",
+      "path": ["fixture", "files"],
+      "key": "a/b/c/bonus_${tag}.txt",
+      "value": "bonus-${tag}\n"
+    }
+  ]
+}
